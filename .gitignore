@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Claude Code — ignore local state, but commit agents (they are part of the boilerplate)
+.claude/*
+!.claude/agents/
+
+# SonarQube
+.sonar/
+.scannerwork/
+coverage.xml
+
+# Local environment (contains secrets — copy .env.example to .env and fill in)
+.env
+
+.coverage
+.coverage.*
+__pycache__
+
+# Node / pnpm
+node_modules/
+
+# Expo
+.expo/
+
+# TypeScript
+*.tsbuildinfo

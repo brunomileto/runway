@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@latest/schema.json",
+  "entry": ["App.tsx"],
+  "project": ["**/*.{ts,tsx}"],
+  "ignoreDependencies": ["expo-updates", "@babel/core", "ts-node", "tsx"]
+}

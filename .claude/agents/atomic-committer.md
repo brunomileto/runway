@@ -1,0 +1,9 @@
+---
+name: atomic-committer
+description: "Use this agent when the user wants to stage and commit changes following atomic commit conventions. It analyzes staged and unstaged diffs, classifies changes by type, plans a meaningful single-line commit message, and executes the commit — handling pre-commit hook failures and post-commit hook warnings appropriately.\\n\\n<example>\\nContext: The user has made changes to a feature file and its corresponding docs.\\nuser: \"I've finished implementing the rate limiter, can you commit this for me?\"\\nassistant: \"I'll use the atomic-committer agent to analyze your changes and craft the right commit.\"\\n<commentary>\\nThe user wants a commit created from their current changes. Launch the atomic-committer agent to inspect the diff, classify the changes, and execute the commit.\\n</commentary>\\n</example>\\n\\n<example>\\nContext: Another LLM agent has just written code and wants to commit it.\\nuser: \"Please commit the changes I just made to the sonar_check.py script.\"\\nassistant: \"I'll invoke the atomic-committer agent to inspect the diff and commit appropriately.\"\\n<commentary>\\nAn agent or user is requesting a commit after writing code. Use the atomic-committer agent to handle classification and execution.\\n</commentary>\\n</example>\\n\\n<example>\\nContext: User has edited only test files.\\nuser: \"Commit my test updates.\"\\nassistant: \"Launching the atomic-committer agent to review your diff and commit.\"\\n<commentary>\\nThe user wants a test-only commit. The atomic-committer will confirm no production code is mixed in and commit with the `test:` type.\\n</commentary>\\n</example>"
+tools: Bash, Edit, EnterWorktree, ExitWorktree, Glob, Grep, Read, Skill, TaskCreate, TaskGet, TaskList, TaskUpdate, ToolSearch, WebFetch, WebSearch, Write
+model: sonnet
+color: blue
+---
+
+**To know what and how to do, check "./.ai/prompts/atomic-committer.md" file. Your instructions are there!**

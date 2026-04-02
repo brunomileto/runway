@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "runway",
+    "slug": "runway",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "assetBundlePatterns": [
+      "**/*"
+    ]
+  }
+}

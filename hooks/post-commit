@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+uv run python "$(git rev-parse --show-toplevel)/scripts/refactor_check.py"

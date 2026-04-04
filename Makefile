@@ -2,6 +2,7 @@
 
 setup:
 	uv sync
+	pnpm install
 	make install-hooks
 	make sonar-up
 	make sonar-setup
@@ -34,9 +35,6 @@ sonar:
 sonar-setup:
 	uv run python scripts/sonar_setup.py
 
-setup:
-	pnpm install
-
 check:
 	pnpm run check
 	make audit
@@ -63,6 +61,3 @@ security:
 
 structure:
 	pnpm run structure
-
-refactor-check:
-	uv run python scripts/refactor_check.py

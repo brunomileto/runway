@@ -78,18 +78,37 @@ If the only types found are a single isolated type accompanied only by companion
 
 ## STEP 4 — Craft the commit message
 
-Produce exactly **one line**, no body, no bullet points, no description block.
+Produce a concise but descriptive commit message. While the header must be a single precise line, you may include a body of up to 4 lines if the change warrants additional context.
 
-Format: `<type>(<optional-scope>): <imperative summary>`
+Format:
+```
+<type>(<optional-scope>): <imperative summary>
 
-Rules for the summary:
+<body content — up to 4 concise lines explaining 'why' or 'how' if non-obvious>
+
+Co-authored-by: <model> via <interface>
+```
+
+### Rules for the header:
 - Use imperative mood: "add", "fix", "remove", "update" — not "added", "fixes", "removing"
 - Be specific: name the component, screen, hook, or concern changed
-- Be concise but meaningful: aim for 50–72 characters total
-- The message must make the commit self-explanatory when read in `git log --oneline` years from now
-- No trailing period
+- Be concise but meaningful: aim for 50–72 characters for the header
+- No trailing period in the header
 - No filler words ("some", "various", "misc", "small")
-- Scope is optional but encouraged when the change is clearly bounded to a component or subsystem
+- Scope is optional but encouraged when the change is clearly bounded
+
+### Rules for the body:
+- Use the body only when the change is complex enough to require an explanation of the "why" or "how."
+- Keep it to a maximum of 4 lines.
+- Separate the body from the header and the signature with a blank line.
+
+### The Signature (The "Trailer"):
+This footer is **optional**. Include it ONLY if the user (or the calling agent) explicitly provides the model and interface information for the commit.
+- **Do not attempt to identify or guess the model/interface from the conversation history or context.**
+- If the information is not explicitly provided in the current request, **skip the signature entirely**.
+- **Model:** The identifier provided for the authoring model.
+- **Interface:** The identifier provided for the tool/platform.
+- Format: `Co-authored-by: <model> via <interface>`
 
 Examples of good messages:
 - `feat(auth): add biometric login screen with expo-local-authentication`

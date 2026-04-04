@@ -49,6 +49,11 @@ Do not spend clarifying questions refining details of a project that first needs
 - **Prefer multiple-choice** over open-ended when possible — easier to answer, faster to converge.
 - Focus on: purpose, constraints, success criteria, what "done" looks like, what failure looks like.
 - Stop when you have enough to propose approaches. Do not over-question.
+- **If the user mentions design files** (a designs folder, HTML mockups, Tailwind screens, or similar): ask about them as part of the clarifying dialogue — one question at a time, per the rule above. Cover:
+  1. Where are the files located? (directory path or folder name)
+  2. How accurate and complete are they — do they represent the final, pixel-perfect output, a rough directional sketch, or something in between? Are all required screens/pages covered or only some?
+
+  Do not ask these questions if the user has not mentioned design files. Do not assume they exist.
 
 ---
 
@@ -102,6 +107,12 @@ The spec should be a clean, self-contained document a developer can read without
 - Error handling approach
 - Testing strategy (what to test, not how)
 - Any constraints or known hurdles specific to this feature
+- **Design files** (only if the user mentioned them during the dialogue) — a dedicated section in the spec titled `## Design Files` that includes:
+  - The location of the files (directory path)
+  - Which screens or pages each file represents
+  - The accuracy level as described by the user (e.g., "pixel-perfect and complete", "rough direction only", "partial — onboarding screen missing")
+
+  This section is what writing-plans reads to understand the design contract. It must reflect exactly what the user said — do not infer accuracy beyond what was stated.
 
 Commit the spec using the atomic-committer agent — it will inspect the staged file, classify it, and propose the commit message for your approval.
 

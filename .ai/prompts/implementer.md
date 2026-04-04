@@ -13,6 +13,7 @@ Then read the context:
 - Adjacent code that your changes will interact with
 
 If the task references a spec (`docs/specs/`), read the relevant section. Understand the requirement, not just the description.
+- If the task includes a `Design file:` line, read that file before touching any code. It is the visual contract for this screen or component — layout, colors, spacing, typography, every element must match exactly. If anything in the design file conflicts with the task description or the existing code, stop and ask before implementing.
 
 **If anything in the task is ambiguous or contradicts what you find in the existing code — stop and ask before implementing.** Do not guess. Do not interpret charitably and proceed. Surface the conflict.
 

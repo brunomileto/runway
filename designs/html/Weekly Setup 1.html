@@ -1,0 +1,285 @@
+
+
+<!-- Weekly Setup (Refined Flat) -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#000000",
+              "secondary-fixed-dim": "#dacdff",
+              "inverse-on-surface": "#535559",
+              "secondary-container": "#402a85",
+              "outline-variant": "#44484f",
+              "on-tertiary-container": "#005d4c",
+              "primary-dim": "#7ea7fe",
+              "on-background": "#e2e5ee",
+              "on-secondary-fixed-variant": "#614ca8",
+              "on-surface-variant": "#a7abb3",
+              "error-container": "#871f21",
+              "inverse-primary": "#2f5dae",
+              "error": "#fa746f",
+              "outline": "#72767d",
+              "primary-fixed-dim": "#719af0",
+              "surface-tint": "#aec6ff",
+              "on-secondary-fixed": "#442e89",
+              "tertiary": "#b8ffe8",
+              "on-surface": "#e2e5ee",
+              "on-secondary-container": "#c6b5ff",
+              "primary": "#aec6ff",
+              "on-tertiary-fixed": "#00483a",
+              "error-dim": "#c54d4a",
+              "tertiary-fixed": "#a0f3d9",
+              "on-primary-container": "#d9e3ff",
+              "tertiary-container": "#a0f3d9",
+              "secondary-dim": "#b39dff",
+              "on-error-container": "#ff9993",
+              "inverse-surface": "#f9f9fd",
+              "tertiary-fixed-dim": "#92e4cb",
+              "surface-variant": "#22262c",
+              "surface": "#0c0e11",
+              "surface-container-high": "#1c2025",
+              "surface-container-low": "#111418",
+              "on-tertiary": "#006653",
+              "on-secondary": "#452f8a",
+              "on-primary-fixed-variant": "#003070",
+              "on-tertiary-fixed-variant": "#006855",
+              "on-primary-fixed": "#000b24",
+              "secondary-fixed": "#e7deff",
+              "surface-container-highest": "#22262c",
+              "surface-container": "#171a1e",
+              "tertiary-dim": "#92e4cb",
+              "primary-container": "#1e4fa1",
+              "on-primary": "#003d8a",
+              "on-error": "#490006",
+              "secondary": "#cdbdff",
+              "surface-dim": "#0c0e11",
+              "primary-fixed": "#7ea7fe",
+              "background": "#0c0e11",
+              "surface-bright": "#282c33"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #0c0e11; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-gradient-top {
+            background: linear-gradient(to top, rgba(12, 14, 17, 1) 0%, rgba(12, 14, 17, 0.8) 100%);
+        }
+        .no-border { border: none !important; }
+        .no-line-rule { border-top: none !important; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#0C0E11]/60 backdrop-blur-xl flex items-center justify-between px-6 h-16 w-full no-border">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#AEC6FF] cursor-pointer">menu</span>
+<h1 class="font-['Noto_Serif'] font-bold text-[#F3F5F7] text-xl tracking-tight">Weekly Setup</h1>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="close-up portrait of a calm man with a professional look against a neutral dark studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0JpMcL8tsZmx7tcOr-DdAvPyHcnjYQCFPjddPgoBT-fSdCKDPvr_0qmP46HgGIyNZYyOXOopuAGjvo1zch7fSJ8YFnHKkk8NDtc8ntxLUxFcxw_MTYPT0fyzYV3lf8lHwen-MzkfcgQ-F7-oEm1OnMsdo_Hszd08EGok2SyDoFK7fZgR0sm24RDl6kuLE_Ro47Ek3iRinFLzZm16Kb8xOUriHVuymwRls9X4hGSy9AsHd171yN6f7QjElMVZ4cf7JdZXFXv3X3PU"/>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-screen-md mx-auto">
+<!-- Date Selector Section -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-8">
+<div class="flex flex-col">
+<span class="text-on-surface-variant font-medium text-xs tracking-widest uppercase mb-1">September</span>
+<h2 class="font-headline text-3xl text-on-surface">Week 38</h2>
+</div>
+<div class="text-right">
+<span class="text-secondary font-headline italic">Quiet Intent</span>
+</div>
+</div>
+<div class="flex justify-between">
+<div class="flex flex-col items-center group cursor-pointer">
+<span class="text-[10px] font-bold tracking-tighter text-on-surface-variant mb-2">MON</span>
+<span class="font-headline text-xl text-on-surface-variant group-hover:text-primary transition-colors">12</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer relative">
+<span class="text-[10px] font-bold tracking-tighter text-primary mb-2">TUE</span>
+<span class="font-headline text-xl text-primary">13</span>
+<div class="absolute -bottom-2 w-1 h-1 rounded-full bg-primary"></div>
+</div>
+<div class="flex flex-col items-center group cursor-pointer">
+<span class="text-[10px] font-bold tracking-tighter text-on-surface-variant mb-2">WED</span>
+<span class="font-headline text-xl text-on-surface-variant group-hover:text-primary transition-colors">14</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer">
+<span class="text-[10px] font-bold tracking-tighter text-on-surface-variant mb-2">THU</span>
+<span class="font-headline text-xl text-on-surface-variant group-hover:text-primary transition-colors">15</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer">
+<span class="text-[10px] font-bold tracking-tighter text-on-surface-variant mb-2">FRI</span>
+<span class="font-headline text-xl text-on-surface-variant group-hover:text-primary transition-colors">16</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer opacity-40">
+<span class="text-[10px] font-bold tracking-tighter text-on-surface-variant mb-2">SAT</span>
+<span class="font-headline text-xl text-on-surface-variant">17</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer opacity-40">
+<span class="text-[10px] font-bold tracking-tighter text-on-surface-variant mb-2">SUN</span>
+<span class="font-headline text-xl text-on-surface-variant">18</span>
+</div>
+</div>
+</section>
+<!-- Focus Load Section -->
+<section class="mb-16">
+<div class="flex justify-between items-baseline mb-4">
+<h3 class="font-headline text-lg text-on-surface">Daily Capacity</h3>
+<span class="font-label text-sm text-tertiary">74% Optimal</span>
+</div>
+<!-- Focus Load Bar (No Container) -->
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container rounded-full" style="width: 74%"></div>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-8">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Cognitive Load</span>
+<span class="font-headline text-xl text-secondary">High Depth</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Recovery Need</span>
+<span class="font-headline text-xl text-tertiary">Moderate</span>
+</div>
+</div>
+</section>
+<!-- Vertical Timeline Section -->
+<section class="space-y-12 relative">
+<!-- Timeline vertical guide -->
+<div class="absolute left-[7px] top-2 bottom-0 w-[1px] bg-outline-variant/20"></div>
+<!-- Architectural Planning Block -->
+<div class="relative pl-10">
+<!-- Status Pip -->
+<div class="absolute left-0 top-2 w-4 h-4 flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-primary ring-4 ring-primary/10"></div>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-baseline mb-2">
+<span class="text-xs font-bold tracking-widest text-on-surface-variant">08:00 — 11:30</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border border-primary/20 text-primary">DEEP WORK</span>
+</div>
+<h4 class="font-headline text-2xl text-on-surface mb-2">Architectural Planning</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed max-w-prose">
+                        Mapping the core data structures for the decentralized protocol. Focused environment with minimal noise.
+                    </p>
+<div class="mt-4 flex gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-secondary" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="text-[10px] text-on-surface-variant font-bold">3.5H</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-tertiary">psychology</span>
+<span class="text-[10px] text-on-surface-variant font-bold">CREATIVE</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Ambient Drift Block -->
+<div class="relative pl-10">
+<!-- Status Pip -->
+<div class="absolute left-0 top-2 w-4 h-4 flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-secondary ring-4 ring-secondary/10"></div>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-baseline mb-2">
+<span class="text-xs font-bold tracking-widest text-on-surface-variant">12:30 — 14:00</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border border-secondary/20 text-secondary">RECOVERY</span>
+</div>
+<h4 class="font-headline text-2xl text-on-surface mb-2">Ambient Drift</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed max-w-prose">
+                        Unstructured time for sensory recalibration. Low cognitive demand, soft lighting, and auditory landscape exploration.
+                    </p>
+<div class="mt-4 flex gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-secondary" style="font-variation-settings: 'FILL' 1;">cloud</span>
+<span class="text-[10px] text-on-surface-variant font-bold">SENSORY</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Focus Sprint Block -->
+<div class="relative pl-10">
+<!-- Status Pip -->
+<div class="absolute left-0 top-2 w-4 h-4 flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-tertiary ring-4 ring-tertiary/10"></div>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-baseline mb-2">
+<span class="text-xs font-bold tracking-widest text-on-surface-variant">15:00 — 17:00</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border border-tertiary/20 text-tertiary">COLLABORATION</span>
+</div>
+<h4 class="font-headline text-2xl text-on-surface mb-2">Internal Sync</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed max-w-prose">
+                        Reviewing the sprint progress with the design team. Emphasis on feedback loop and gentle refinement.
+                    </p>
+</div>
+</div>
+<!-- Warm Sand Accent Section (Finality) -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-2 w-4 h-4 flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-[#E3C38A] ring-4 ring-[#E3C38A]/10"></div>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between items-baseline mb-2">
+<span class="text-xs font-bold tracking-widest text-on-surface-variant">18:00</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#E3C38A]/20 text-[#E3C38A]">GROUNDED</span>
+</div>
+<h4 class="font-headline text-2xl text-on-surface mb-2">Closure Routine</h4>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-[#0C0E11]/80 backdrop-blur-2xl shadow-[0_-12px_40px_rgba(243,245,247,0.05)] no-line-rule tonal-gradient-top">
+<div class="flex justify-around items-center w-full h-20 px-4">
+<!-- Focus -->
+<div class="flex flex-col items-center justify-center text-[#B8C0C8] opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-300 cursor-pointer">
+<span class="material-symbols-outlined mb-1">track_changes</span>
+<span class="font-['Manrope'] text-[10px] font-medium tracking-wide">Focus</span>
+</div>
+<!-- Timeline (Active) -->
+<div class="flex flex-col items-center justify-center text-[#AEC6FF] font-bold bg-[#1E4FA1]/20 rounded-full px-4 py-1 active:scale-90 duration-300 cursor-pointer">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-['Manrope'] text-[10px] font-medium tracking-wide">Timeline</span>
+</div>
+<!-- Insights -->
+<div class="flex flex-col items-center justify-center text-[#B8C0C8] opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-300 cursor-pointer">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="font-['Manrope'] text-[10px] font-medium tracking-wide">Insights</span>
+</div>
+<!-- Settings -->
+<div class="flex flex-col items-center justify-center text-[#B8C0C8] opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-300 cursor-pointer">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="font-['Manrope'] text-[10px] font-medium tracking-wide">Settings</span>
+</div>
+</div>
+</nav>
+</body></html>

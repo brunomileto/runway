@@ -1,0 +1,257 @@
+
+<!-- Weekly Setup (Flat Nocturne) -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Velvet Hour - Weekly Setup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#22262c",
+                        "secondary-fixed-dim": "#dacdff",
+                        "on-secondary": "#452f8a",
+                        "outline-variant": "#44484f",
+                        "on-primary-container": "#d9e3ff",
+                        "inverse-primary": "#2f5dae",
+                        "tertiary-fixed": "#a0f3d9",
+                        "background": "#0c0e11",
+                        "secondary-fixed": "#e7deff",
+                        "on-primary-fixed-variant": "#003070",
+                        "outline": "#72767d",
+                        "surface-container-lowest": "#000000",
+                        "surface-container": "#171a1e",
+                        "primary-container": "#1e4fa1",
+                        "primary-fixed": "#7ea7fe",
+                        "primary-dim": "#7ea7fe",
+                        "tertiary-fixed-dim": "#92e4cb",
+                        "on-error": "#490006",
+                        "on-error-container": "#ff9993",
+                        "on-surface-variant": "#a7abb3",
+                        "on-secondary-fixed-variant": "#614ca8",
+                        "surface-variant": "#22262c",
+                        "on-tertiary": "#006653",
+                        "error-dim": "#c54d4a",
+                        "on-background": "#e2e5ee",
+                        "surface": "#0c0e11",
+                        "on-surface": "#e2e5ee",
+                        "tertiary-dim": "#92e4cb",
+                        "on-primary-fixed": "#000b24",
+                        "on-tertiary-fixed": "#00483a",
+                        "error": "#fa746f",
+                        "surface-dim": "#0c0e11",
+                        "surface-container-high": "#1c2025",
+                        "on-secondary-fixed": "#442e89",
+                        "secondary": "#cdbdff",
+                        "secondary-container": "#402a85",
+                        "surface-tint": "#aec6ff",
+                        "primary-fixed-dim": "#719af0",
+                        "tertiary": "#b8ffe8",
+                        "tertiary-container": "#a0f3d9",
+                        "secondary-dim": "#b39dff",
+                        "on-tertiary-container": "#005d4c",
+                        "surface-bright": "#282c33",
+                        "on-primary": "#003d8a",
+                        "inverse-on-surface": "#535559",
+                        "surface-container-low": "#111418",
+                        "on-secondary-container": "#c6b5ff",
+                        "inverse-surface": "#f9f9fd",
+                        "on-tertiary-fixed-variant": "#006855",
+                        "error-container": "#871f21",
+                        "primary": "#aec6ff",
+                        "warm-sand": "#E3C38A"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0c0e11;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#0C0E11]/60 backdrop-blur-xl fixed top-0 w-full z-50 flex justify-between items-center px-8 py-4 w-full">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="close-up portrait of a woman with a calm expression against a dark textured background, soft moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi2A2_iL17th5T0EOmpXHzFthgi0bw9MlgWU--nOyVZWRdu6_7asK6rXri6w1JVG_KoAyKCRRvoCgjGd4zkuRPTJzlXaUcbB2CNzoNZDBkyTY_9e-RpNEsiiuLN3-DIudegdBqlW6tngv6gkPLyW7jkUDFRF5qQDGCURHU3xCH_yJVo7y5IJb2N59gBGzQZHNjSAxVy8lSiy4SfhB4J1FQR12NX3blhs1GxWsK03Y3WOvJvqlyLuDbGdovMdy8rIN6z2hpSozFTFw"/>
+</div>
+<h1 class="font-serif italic text-xl text-[#F3F5F7]">The Velvet Hour</h1>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-[#B8C0C8] hover:text-[#AEC6FF] transition-colors cursor-pointer" data-icon="settings">settings</span>
+</div>
+</header>
+<main class="pt-24 px-8 max-w-4xl mx-auto">
+<!-- Date Selector -->
+<section class="mb-16">
+<div class="flex justify-between items-end">
+<div class="flex flex-col gap-1">
+<span class="font-headline text-primary text-4xl leading-tight">Weekly Setup</span>
+<span class="font-body text-on-surface-variant text-sm tracking-widest uppercase">October 2023</span>
+</div>
+</div>
+<div class="flex justify-between mt-12 overflow-x-auto pb-4 scrollbar-hide">
+<div class="flex flex-col items-center min-w-[3.5rem] text-[#B8C0C8]">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] mb-3">Mon</span>
+<span class="font-headline text-2xl">12</span>
+</div>
+<div class="flex flex-col items-center min-w-[3.5rem] text-primary">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] mb-3">Tue</span>
+<span class="font-headline text-2xl">13</span>
+<div class="w-1 h-1 rounded-full bg-primary mt-2"></div>
+</div>
+<div class="flex flex-col items-center min-w-[3.5rem] text-[#B8C0C8]">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] mb-3">Wed</span>
+<span class="font-headline text-2xl">14</span>
+</div>
+<div class="flex flex-col items-center min-w-[3.5rem] text-[#B8C0C8]">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] mb-3">Thu</span>
+<span class="font-headline text-2xl">15</span>
+</div>
+<div class="flex flex-col items-center min-w-[3.5rem] text-[#B8C0C8]">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] mb-3">Fri</span>
+<span class="font-headline text-2xl">16</span>
+</div>
+<div class="flex flex-col items-center min-w-[3.5rem] text-[#B8C0C8]">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] mb-3">Sat</span>
+<span class="font-headline text-2xl">17</span>
+</div>
+<div class="flex flex-col items-center min-w-[3.5rem] text-[#B8C0C8]">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] mb-3">Sun</span>
+<span class="font-headline text-2xl">18</span>
+</div>
+</div>
+</section>
+<!-- Vertical Timeline -->
+<section class="relative">
+<!-- Central Timeline Line (Subtle) -->
+<div class="absolute left-[11px] top-4 bottom-4 w-[1px] bg-surface-container-highest"></div>
+<div class="space-y-16">
+<!-- Block 1: Architectural Planning -->
+<div class="relative pl-12 group">
+<!-- Dot -->
+<div class="absolute left-0 top-1.5 w-6 h-6 flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-[#AEC6FF]"></div>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-[#AEC6FF]">09:00 — 11:30 AM</span>
+<h2 class="font-headline text-3xl text-on-surface group-hover:text-primary transition-colors">Architectural Planning</h2>
+<div class="flex items-center gap-6 mt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-on-surface-variant" data-icon="location_on">location_on</span>
+<span class="font-body text-sm text-on-surface-variant">The Glass Studio</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-on-surface-variant" data-icon="neurology">neurology</span>
+<span class="font-body text-sm text-on-surface-variant">High Focus</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Block 2: Ambient Drift -->
+<div class="relative pl-12 group">
+<!-- Dot -->
+<div class="absolute left-0 top-1.5 w-6 h-6 flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-[#B39DFF]"></div>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-[#B39DFF]">12:45 — 02:00 PM</span>
+<h2 class="font-headline text-3xl text-on-surface group-hover:text-secondary transition-colors">Ambient Drift</h2>
+<div class="flex items-center gap-6 mt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-on-surface-variant" data-icon="headphones">headphones</span>
+<span class="font-body text-sm text-on-surface-variant">Sonic Immersion</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-on-surface-variant" data-icon="filter_vintage">filter_vintage</span>
+<span class="font-body text-sm text-on-surface-variant">Creative Flow</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Block 3: Systematic Review -->
+<div class="relative pl-12 group">
+<!-- Dot -->
+<div class="absolute left-0 top-1.5 w-6 h-6 flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-[#7FD1B9]"></div>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-[#7FD1B9]">03:30 — 04:30 PM</span>
+<h2 class="font-headline text-3xl text-on-surface group-hover:text-tertiary transition-colors">Systematic Review</h2>
+<div class="flex items-center gap-6 mt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-on-surface-variant" data-icon="task_alt">task_alt</span>
+<span class="font-body text-sm text-on-surface-variant">Project Milestone</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Block 4: Evening Grounding -->
+<div class="relative pl-12 group">
+<!-- Dot -->
+<div class="absolute left-0 top-1.5 w-6 h-6 flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-[#E3C38A]"></div>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-[#E3C38A]">07:00 — 08:30 PM</span>
+<h2 class="font-headline text-3xl text-on-surface group-hover:text-warm-sand transition-colors">Evening Grounding</h2>
+<div class="flex items-center gap-6 mt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-on-surface-variant" data-icon="self_improvement">self_improvement</span>
+<span class="font-body text-sm text-on-surface-variant">Reflective Journaling</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed right-8 bottom-32 w-16 h-16 rounded-full bg-warm-sand text-on-secondary shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="bg-[#0C0E11]/60 backdrop-blur-xl fixed bottom-0 left-0 w-full flex justify-around items-center pb-6 pt-2 px-4 z-50">
+<a class="flex flex-col items-center justify-center text-[#B8C0C8] pt-2 hover:bg-[#171A1E] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-sans text-[11px] uppercase tracking-widest Manrope mt-1">Now</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#B8C0C8] pt-2 hover:bg-[#171A1E] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-sans text-[11px] uppercase tracking-widest Manrope mt-1">Blocks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#AEC6FF] border-t-2 border-[#AEC6FF] pt-2 scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_view_week">calendar_view_week</span>
+<span class="font-sans text-[11px] uppercase tracking-widest Manrope mt-1">Weekly</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#B8C0C8] pt-2 hover:bg-[#171A1E] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="audiotrack">audiotrack</span>
+<span class="font-sans text-[11px] uppercase tracking-widest Manrope mt-1">Sounds</span>
+</a>
+</nav>
+</body></html>

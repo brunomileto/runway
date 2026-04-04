@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Manrope:wght@300;400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#0B0D10",
+              "surface": "#14171C",
+              "surface-container": "#1B1F24",
+              "surface-container-low": "#161A1F",
+              "surface-container-high": "#23282F",
+              "on-surface": "#F3F5F7",
+              "on-surface-variant": "#B8C0C8",
+              "primary": "#7FA8FF", // Calm Blue
+              "secondary": "#B39DFF", // Soft Lavender
+              "tertiary": "#7FD1B9", // Sage Mint
+              "accent-warm": "#E3C38A", // Warm Sand
+              "outline-variant": "#2D343D"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #23282F;
+            border-radius: 10px;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 min-h-screen pb-24">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 border-b border-outline-variant/20">
+<button class="text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-headline font-bold tracking-tight text-on-surface">RUNWAY</h1>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high ring-1 ring-outline-variant/30">
+<img alt="User profile" data-alt="close-up portrait of a thoughtful person with warm amber lighting reflecting on their face, cinematic dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm-DKIJThNGKYn2QkUQ8R-JBB3k1RxjpOLI7PWOlIRoFDpi0ngy5TzDYJDfbuDwDeSZj72VunvodW8Dv1K-dhCdnPzH1rpMjckurSZGOrtuCainf_KxCXlcbkllQ_5wIx6L7oglY2DNiTy7neGij9EdTIXa9MlXq9OvhS-JRQ3y9ypWT7HZ9R925Pwcy1oKdj2yMIVF3eBof_Ha0e4E-ThxYp5HsIb19dIJl35N6YDtqkweeqgKt6A4CCAUnUepHsInwbe213Yd10"/>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="max-w-2xl mx-auto pt-24 px-6 pb-12">
+<!-- Header Section -->
+<header class="mb-12">
+<span class="font-label text-[11px] uppercase tracking-[0.2em] text-primary mb-3 block">New Sequence</span>
+<h2 class="font-headline text-5xl font-bold tracking-tighter text-on-surface mb-6">Create Block</h2>
+<p class="text-on-surface-variant/80 font-body leading-relaxed max-w-md">Define your intentional window of focus. Set the duration and your sensory cues for a smooth transition.</p>
+</header>
+<!-- Editor Form -->
+<section class="space-y-12">
+<!-- Activity Name -->
+<div class="space-y-2 border-b border-outline-variant/30 pb-4">
+<label class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/50 ml-1">Title</label>
+<input class="w-full bg-transparent border-none p-0 text-3xl font-headline text-on-surface focus:ring-0 outline-none placeholder:text-on-surface-variant/10" placeholder="Deep Work: Editorial Research" type="text"/>
+</div>
+<!-- Time Inputs (Direct on Background) -->
+<div class="grid grid-cols-2 gap-8 py-2">
+<div class="space-y-3">
+<label class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/50">Start Time</label>
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
+<input class="bg-transparent border-none text-4xl font-headline text-primary p-0 w-full focus:ring-0 cursor-pointer" type="time" value="09:00"/>
+</div>
+</div>
+<div class="space-y-3">
+<label class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/50">End Time</label>
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
+<input class="bg-transparent border-none text-4xl font-headline text-primary p-0 w-full focus:ring-0 cursor-pointer" type="time" value="10:30"/>
+</div>
+</div>
+</div>
+<!-- Runway Cues Section -->
+<div class="space-y-8 pt-4">
+<div class="flex items-end justify-between border-b border-outline-variant/30 pb-4 mb-2">
+<h3 class="font-headline text-2xl">Runway Cues</h3>
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/40">Sensory Triggers</span>
+</div>
+<!-- Cue Step 1 (Soft Lavender) -->
+<div class="flex items-center justify-between py-6 border-b border-outline-variant/20 group">
+<div class="flex items-center gap-6">
+<div class="w-10 h-10 rounded-full border border-secondary/30 flex items-center justify-center text-secondary font-headline text-sm">
+                            T-15
+                        </div>
+<div>
+<p class="font-semibold text-on-surface">Soft Entry</p>
+<p class="text-[10px] text-on-surface-variant/60 uppercase tracking-[0.15em]">Haptic Pulsing</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<select class="bg-transparent border border-outline-variant/30 rounded-full px-4 py-1.5 text-[10px] font-label uppercase tracking-widest text-on-surface-variant/80 outline-none focus:ring-1 focus:ring-primary/20 appearance-none">
+<option>Distant Bell</option>
+<option>Amber Glow</option>
+<option>Soft Rain</option>
+</select>
+<button class="w-10 h-5 bg-secondary rounded-full relative transition-all">
+<span class="absolute right-0.5 top-0.5 w-4 h-4 bg-background rounded-full"></span>
+</button>
+</div>
+</div>
+<!-- Cue Step 2 (Sage Mint) -->
+<div class="flex items-center justify-between py-6 border-b border-outline-variant/20 group">
+<div class="flex items-center gap-6">
+<div class="w-10 h-10 rounded-full border border-tertiary/30 flex items-center justify-center text-tertiary font-headline text-sm">
+                            T-5
+                        </div>
+<div>
+<p class="font-semibold text-on-surface">Final Wrap</p>
+<p class="text-[10px] text-on-surface-variant/60 uppercase tracking-[0.15em]">Visual Fade</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<select class="bg-transparent border border-outline-variant/30 rounded-full px-4 py-1.5 text-[10px] font-label uppercase tracking-widest text-on-surface-variant/80 outline-none focus:ring-1 focus:ring-primary/20 appearance-none">
+<option>Low Drone</option>
+<option>White Noise</option>
+<option>Amber Glow</option>
+</select>
+<button class="w-10 h-5 border border-outline-variant/50 rounded-full relative transition-all">
+<span class="absolute left-0.5 top-0.5 w-3.5 h-3.5 bg-outline-variant/50 rounded-full"></span>
+</button>
+</div>
+</div>
+<!-- Cue Step 3 (Warm Sand) -->
+<div class="flex items-center justify-between py-6 border-b border-outline-variant/20 group">
+<div class="flex items-center gap-6">
+<div class="w-10 h-10 rounded-full border border-accent-warm/30 flex items-center justify-center text-accent-warm font-headline text-sm">
+                            T-0
+                        </div>
+<div>
+<p class="font-semibold text-on-surface">The Shift</p>
+<p class="text-[10px] text-on-surface-variant/60 uppercase tracking-[0.15em]">Audio Transition</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<select class="bg-transparent border border-outline-variant/30 rounded-full px-4 py-1.5 text-[10px] font-label uppercase tracking-widest text-on-surface-variant/80 outline-none focus:ring-1 focus:ring-primary/20 appearance-none">
+<option>Zen Chime</option>
+<option>Nature Sound</option>
+<option>Synth Swell</option>
+</select>
+<button class="w-10 h-5 bg-accent-warm rounded-full relative transition-all">
+<span class="absolute right-0.5 top-0.5 w-4 h-4 bg-background rounded-full"></span>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="pt-12 flex flex-col gap-6">
+<button class="w-full h-16 bg-primary rounded-full text-background font-bold text-lg tracking-tight active:scale-[0.98] transition-all shadow-xl shadow-primary/10">
+                    Initialize Block
+                </button>
+<button class="w-full h-8 text-on-surface-variant/40 font-label text-[10px] uppercase tracking-[0.3em] hover:text-primary transition-colors">
+                    Discard Draft
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-background/80 backdrop-blur-xl flex justify-around items-center h-20 px-4 border-t border-outline-variant/20">
+<button class="flex flex-col items-center justify-center text-on-surface-variant/40 hover:text-primary transition-all active:opacity-70">
+<span class="material-symbols-outlined mb-1" data-icon="timer">timer</span>
+<span class="font-label text-[10px] uppercase tracking-[0.15em]">Now</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary font-bold transition-all active:opacity-70">
+<span class="material-symbols-outlined mb-1" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label text-[10px] uppercase tracking-[0.15em]">Blocks</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/40 hover:text-primary transition-all active:opacity-70">
+<span class="material-symbols-outlined mb-1" data-icon="calendar_view_week">calendar_view_week</span>
+<span class="font-label text-[10px] uppercase tracking-[0.15em]">Weekly</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/40 hover:text-primary transition-all active:opacity-70">
+<span class="material-symbols-outlined mb-1" data-icon="audiotrack">audiotrack</span>
+<span class="font-label text-[10px] uppercase tracking-[0.15em]">Sounds</span>
+</button>
+</nav>
+</body></html>

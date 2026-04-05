@@ -4,6 +4,31 @@
     "slug": "runway",
     "version": "0.1.0",
     "orientation": "portrait",
-    "assetBundlePatterns": ["**/*"]
+    "userInterfaceStyle": "automatic",
+    "platforms": ["ios", "web"],
+    "assetBundlePatterns": ["**/*"],
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "./modules/runway-alarm/app.plugin.js",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "26.0"
+          }
+        }
+      ],
+      "expo-web-browser"
+    ],
+    "ios": {
+      "supportsTablet": false
+    },
+    "web": {
+      "output": "static"
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }

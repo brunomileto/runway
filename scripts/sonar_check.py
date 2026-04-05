@@ -106,7 +106,7 @@ def coverage_stale(repo_root: Path, source_dirs: list[str]) -> bool:
 def generate_coverage(repo_root: Path) -> None:
     if is_js_project(repo_root):
         subprocess.run(
-            ["pnpm", "run", "test", "--", "--coverage"],
+            ["pnpm", "exec", "jest", "--coverage", "--passWithNoTests"],
             cwd=repo_root,
             check=True,
         )

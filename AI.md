@@ -141,6 +141,9 @@ SONAR_TOKEN        # SonarQube auth token -- generate at http://localhost:9000/a
 
 ## Known Hurdles
 
+- **Web unsupported-path imports still execute:** Expo Router evaluates the root layout on web even when the app immediately renders an unsupported-device screen. Keep native-only runtime imports and eager side effects out of `app/_layout.tsx` unless they are safe on web, or the unsupported web path can crash before rendering.
+- **Expo React Compiler flag requires the Babel plugin:** Setting `expo.experiments.reactCompiler` in `app.json` makes Metro expect `babel-plugin-react-compiler` during bundling. Do not enable that flag unless the plugin is intentionally installed and configured, or web bundling will fail with a Babel 500 error.
+
 ---
 
 ## Post-Implementation Checklist

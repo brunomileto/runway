@@ -1,6 +1,12 @@
 {
   "$schema": "https://unpkg.com/knip@latest/schema.json",
-  "entry": ["App.tsx"],
+  "entry": ["app/**/*.{ts,tsx}", "modules/runway-alarm/index.ts"],
   "project": ["**/*.{ts,tsx}"],
-  "ignoreDependencies": ["expo-updates", "@babel/core", "ts-node", "tsx"]
+  "ignoreDependencies": [
+    "@react-native-async-storage/async-storage",
+    "expo-av",
+    "expo-updates",
+    "ts-node",
+    "tsx"
+  ]
 }

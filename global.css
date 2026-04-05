@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glass-surface {
+    background-color: rgba(34, 38, 44, 0.6);
+    backdrop-filter: blur(20px);
+  }
+
+  .glass-surface-strong {
+    background-color: rgba(40, 44, 51, 0.8);
+    backdrop-filter: blur(24px);
+  }
+
+  .no-line {
+    border-width: 0;
+  }
+
+  .ghost-border {
+    border-color: rgba(68, 72, 79, 0.15);
+  }
+}

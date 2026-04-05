@@ -121,7 +121,7 @@ def get_diff(repo_root: Path) -> str:
 def run_claude(prompt: str) -> str | None:
     try:
         result = subprocess.run(
-            ["claude", "--agent", "refactor-detector", "-p", "-"],
+            ["openclaude", "--agent", "refactor-detector", "-p", "-"],
             input=prompt,
             capture_output=True,
             text=True,

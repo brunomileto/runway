@@ -1,0 +1,226 @@
+<!-- Blocks List (Soft Nocturne Flat) -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-error-container": "#ff9993",
+                  "tertiary-container": "#a0f3d9",
+                  "primary-fixed": "#7ea7fe",
+                  "surface-container-highest": "#22262c",
+                  "inverse-surface": "#f9f9fd",
+                  "surface-container": "#171a1e",
+                  "secondary-fixed": "#e7deff",
+                  "secondary-dim": "#b39dff",
+                  "on-surface-variant": "#a7abb3",
+                  "on-secondary-fixed": "#442e89",
+                  "secondary-container": "#402a85",
+                  "on-secondary-container": "#c6b5ff",
+                  "on-primary": "#003d8a",
+                  "inverse-on-surface": "#535559",
+                  "on-surface": "#e2e5ee",
+                  "tertiary-fixed-dim": "#92e4cb",
+                  "on-primary-container": "#d9e3ff",
+                  "on-tertiary-container": "#005d4c",
+                  "on-error": "#490006",
+                  "inverse-primary": "#2f5dae",
+                  "secondary-fixed-dim": "#dacdff",
+                  "on-tertiary-fixed": "#00483a",
+                  "error-dim": "#c54d4a",
+                  "primary": "#aec6ff",
+                  "tertiary": "#b8ffe8",
+                  "tertiary-dim": "#92e4cb",
+                  "surface-tint": "#aec6ff",
+                  "on-primary-fixed-variant": "#003070",
+                  "surface": "#0c0e11",
+                  "primary-container": "#1e4fa1",
+                  "on-background": "#e2e5ee",
+                  "secondary": "#cdbdff",
+                  "surface-container-low": "#111418",
+                  "surface-bright": "#282c33",
+                  "outline": "#72767d",
+                  "on-secondary-fixed-variant": "#614ca8",
+                  "on-secondary": "#452f8a",
+                  "outline-variant": "#44484f",
+                  "surface-dim": "#0c0e11",
+                  "on-tertiary-fixed-variant": "#006855",
+                  "primary-dim": "#7ea7fe",
+                  "on-primary-fixed": "#000b24",
+                  "error": "#fa746f",
+                  "background": "#0c0e11",
+                  "surface-variant": "#22262c",
+                  "on-tertiary": "#006653",
+                  "tertiary-fixed": "#a0f3d9",
+                  "primary-fixed-dim": "#719af0",
+                  "surface-container-high": "#1c2025",
+                  "surface-container-lowest": "#000000",
+                  "error-container": "#871f21"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "fontFamily": {
+                  "headline": ["Noto Serif"],
+                  "body": ["Manrope"],
+                  "label": ["Manrope"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Manrope', sans-serif; }
+    .serif { font-family: 'Noto Serif', serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      line-height: 1;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen">
+<!-- TopAppBar Section -->
+<header class="fixed top-0 w-full z-50 bg-[#0C0E11]/60 backdrop-blur-xl flex justify-between items-center px-10 py-6 w-full">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional woman in soft ambient lighting, minimalist and serene" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuJJHTem8dkcjSVH80Wvo-Bmd3NoFMX2nJuh4KndvIqI4IrfcDsSHjPgC1L_0ObjKAq68_AzmaJdDCm8LsGV2tIauPRmDXIGMRnL6dGNEs4_8BgNXfh-XSc-EkiF45uxB_VyijWdqU9sR-YWm5InJQohFw46n1psy39k27b08dw67hTyJTJaa9gtmqzNn-0Y6o-SOP7KYb-n61FNjZqDx22sNr5F8K6QGgvXzNosOhobh2wzUhDAGHMELwXqfHe040LhnPWwJpoE4"/>
+</div>
+<h1 class="font-serif text-2xl tracking-tight text-[#F3F5F7]">Runway</h1>
+</div>
+<div class="flex items-center gap-8">
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-[#B8C0C8] hover:text-[#F3F5F7] transition-colors duration-300 text-sm font-medium" href="#">Now</a>
+<a class="text-[#AEC6FF] font-semibold hover:text-[#F3F5F7] transition-colors duration-300 text-sm" href="#">Blocks</a>
+<a class="text-[#B8C0C8] hover:text-[#F3F5F7] transition-colors duration-300 text-sm font-medium" href="#">Weekly</a>
+<a class="text-[#B8C0C8] hover:text-[#F3F5F7] transition-colors duration-300 text-sm font-medium" href="#">Sounds</a>
+</nav>
+<button class="material-symbols-outlined text-[#AEC6FF] hover:text-[#F3F5F7] transition-colors duration-300 active:scale-95 duration-200">settings</button>
+</div>
+</header>
+<main class="pt-32 pb-32 px-10 max-w-4xl mx-auto">
+<!-- Header Content -->
+<header class="mb-16">
+<h2 class="serif text-5xl md:text-6xl font-normal text-on-surface leading-tight mb-4">Blocks</h2>
+<p class="text-on-surface-variant text-lg max-w-md">Your curated mental environments for focused creation and gentle restoration.</p>
+</header>
+<!-- Content Sections -->
+<div class="space-y-16">
+<!-- Category: Focus Sessions -->
+<section>
+<h3 class="label text-[11px] uppercase tracking-[0.2em] text-on-surface-variant/60 mb-8 ml-1">Focus Sessions</h3>
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="group flex items-center justify-between py-6 px-4 -mx-4 rounded-xl hover:bg-surface-container-low transition-all duration-300 cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary text-2xl">architecture</span>
+<div>
+<h4 class="serif text-xl text-on-surface group-hover:text-primary transition-colors">Architectural Planning</h4>
+<p class="text-sm text-on-surface-variant">High-complexity structural thinking • 90m</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+<!-- Item 2 -->
+<div class="group flex items-center justify-between py-6 px-4 -mx-4 rounded-xl hover:bg-surface-container-low transition-all duration-300 cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary text-2xl">psychology</span>
+<div>
+<h4 class="serif text-xl text-on-surface group-hover:text-primary transition-colors">Deep Work</h4>
+<p class="text-sm text-on-surface-variant">Monotasking with zero interruptions • 120m</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Category: Recovery & Drift -->
+<section>
+<h3 class="label text-[11px] uppercase tracking-[0.2em] text-on-surface-variant/60 mb-8 ml-1">Recovery &amp; Drift</h3>
+<div class="space-y-4">
+<!-- Item 3 -->
+<div class="group flex items-center justify-between py-6 px-4 -mx-4 rounded-xl hover:bg-surface-container-low transition-all duration-300 cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-secondary text-2xl">waves</span>
+<div>
+<h4 class="serif text-xl text-on-surface group-hover:text-secondary transition-colors">Ambient Drift</h4>
+<p class="text-sm text-on-surface-variant">Low-intensity subconscious exploration • 45m</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+<!-- Item 4 -->
+<div class="group flex items-center justify-between py-6 px-4 -mx-4 rounded-xl hover:bg-surface-container-low transition-all duration-300 cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-tertiary text-2xl">edit_note</span>
+<div>
+<h4 class="serif text-xl text-on-surface group-hover:text-tertiary transition-colors">Reflective Journaling</h4>
+<p class="text-sm text-on-surface-variant">Internal auditing and gratitude flow • 20m</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Category: Collaboration -->
+<section>
+<h3 class="label text-[11px] uppercase tracking-[0.2em] text-on-surface-variant/60 mb-8 ml-1">Collaboration</h3>
+<div class="space-y-4">
+<!-- Item 5 -->
+<div class="group flex items-center justify-between py-6 px-4 -mx-4 rounded-xl hover:bg-surface-container-low transition-all duration-300 cursor-pointer active:scale-[0.98]">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-[#E3C38A] text-2xl">sync_alt</span>
+<div>
+<h4 class="serif text-xl text-on-surface group-hover:text-[#E3C38A] transition-colors">Internal Sync</h4>
+<p class="text-sm text-on-surface-variant">Team alignment and goal mapping • 30m</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-10 md:bottom-12 md:right-12 w-16 h-16 rounded-full bg-gradient-to-br from-primary to-primary-container text-on-primary shadow-2xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 group z-50">
+<span class="material-symbols-outlined text-3xl font-light">add</span>
+</button>
+<!-- BottomNavBar Section (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-6 py-4 bg-[#0C0E11]/60 backdrop-blur-xl z-50 pb-safe">
+<a class="flex flex-col items-center justify-center text-[#B8C0C8] opacity-70 hover:opacity-100 transition-opacity duration-300" href="#">
+<span class="material-symbols-outlined">timer</span>
+<span class="Manrope text-[11px] uppercase tracking-widest mt-1">Now</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#AEC6FF] scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="Manrope text-[11px] uppercase tracking-widest mt-1 font-semibold">Blocks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#B8C0C8] opacity-70 hover:opacity-100 transition-opacity duration-300" href="#">
+<span class="material-symbols-outlined">calendar_view_week</span>
+<span class="Manrope text-[11px] uppercase tracking-widest mt-1">Weekly</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#B8C0C8] opacity-70 hover:opacity-100 transition-opacity duration-300" href="#">
+<span class="material-symbols-outlined">audiotrack</span>
+<span class="Manrope text-[11px] uppercase tracking-widest mt-1">Sounds</span>
+</a>
+</nav>
+</body></html>

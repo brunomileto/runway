@@ -40,17 +40,21 @@
             font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
         }
         .custom-scrollbar::-webkit-scrollbar {
-            width: 4px;
+            height: 0px;
+            width: 0px;
         }
         .custom-scrollbar::-webkit-scrollbar-track {
             background: transparent;
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #23282F;
-            border-radius: 10px;
+            background: transparent;
         }
         body {
             min-height: max(884px, 100dvh);
+        }
+        /* Hide native time picker icon in some browsers */
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            display: none;
         }
     </style>
 </head>
@@ -60,7 +64,7 @@
 <button class="text-primary active:scale-95 transition-transform">
 <span class="material-symbols-outlined" data-icon="menu">menu</span>
 </button>
-<h1 class="text-xl font-headline font-bold tracking-tight text-on-surface">RUNWAY</h1>
+<h1 class="text-xl font-headline font-bold tracking-[0.1em] text-on-surface ml-4">RUNWAY</h1>
 <div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high ring-1 ring-outline-variant/30">
 <img alt="User profile" data-alt="close-up portrait of a thoughtful person with warm amber lighting reflecting on their face, cinematic dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm-DKIJThNGKYn2QkUQ8R-JBB3k1RxjpOLI7PWOlIRoFDpi0ngy5TzDYJDfbuDwDeSZj72VunvodW8Dv1K-dhCdnPzH1rpMjckurSZGOrtuCainf_KxCXlcbkllQ_5wIx6L7oglY2DNiTy7neGij9EdTIXa9MlXq9OvhS-JRQ3y9ypWT7HZ9R925Pwcy1oKdj2yMIVF3eBof_Ha0e4E-ThxYp5HsIb19dIJl35N6YDtqkweeqgKt6A4CCAUnUepHsInwbe213Yd10"/>
 </div>
@@ -78,21 +82,43 @@
 <!-- Activity Name -->
 <div class="space-y-2 border-b border-outline-variant/30 pb-4">
 <label class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/50 ml-1">Title</label>
-<input class="w-full bg-transparent border-none p-0 text-3xl font-headline text-on-surface focus:ring-0 outline-none placeholder:text-on-surface-variant/10" placeholder="Deep Work: Editorial Research" type="text"/>
+<input class="w-full bg-transparent border-none p-0 text-3xl font-headline text-on-surface focus:ring-0 outline-none placeholder:text-on-surface-variant/10" placeholder="Focus: Editorial Research" type="text" value="Focus: Editorial Re"/>
+</div>
+<!-- Category Selection -->
+<div class="space-y-4">
+<label class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/50 ml-1">Category</label>
+<div class="flex flex-nowrap gap-3 overflow-x-auto custom-scrollbar">
+<button class="px-6 py-2.5 rounded-full border border-primary text-primary bg-primary/5 font-label text-[11px] uppercase tracking-widest active:scale-95 transition-all flex-none">Focus</button>
+<button class="px-6 py-2.5 rounded-full border border-outline-variant/30 text-on-surface-variant hover:text-tertiary hover:border-tertiary/40 font-label text-[11px] uppercase tracking-widest active:scale-95 transition-all flex-none">Recovery</button>
+<button class="px-6 py-2.5 rounded-full border border-outline-variant/30 text-on-surface-variant hover:text-secondary hover:border-secondary/40 font-label text-[11px] uppercase tracking-widest active:scale-95 transition-all flex-none">Social</button>
+</div>
 </div>
 <!-- Time Inputs (Direct on Background) -->
 <div class="grid grid-cols-2 gap-8 py-2">
 <div class="space-y-3">
 <label class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/50">Start Time</label>
 <div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
-<input class="bg-transparent border-none text-4xl font-headline text-primary p-0 w-full focus:ring-0 cursor-pointer" type="time" value="09:00"/>
+<input class="bg-transparent border-none text-4xl font-headline text-primary p-0 w-full focus:ring-0 cursor-pointer" type="text" value="09:00 AM"/>
 </div>
 </div>
 <div class="space-y-3">
 <label class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/50">End Time</label>
 <div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
-<input class="bg-transparent border-none text-4xl font-headline text-primary p-0 w-full focus:ring-0 cursor-pointer" type="time" value="10:30"/>
+<input class="bg-transparent border-none text-4xl font-headline text-primary p-0 w-full focus:ring-0 cursor-pointer" type="text" value="10:30 AM"/>
 </div>
+</div>
+</div>
+<!-- Recurrence Section -->
+<div class="space-y-4">
+<label class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/50 ml-1">Recurrence</label>
+<div class="flex justify-between items-center max-w-sm">
+<button class="w-9 h-9 rounded-full border border-outline-variant/30 flex items-center justify-center text-[11px] font-label text-on-surface-variant/60 hover:border-primary/40 hover:text-primary transition-all">S</button>
+<button class="w-9 h-9 rounded-full border border-primary bg-primary/10 flex items-center justify-center text-[11px] font-label text-primary font-bold transition-all">M</button>
+<button class="w-9 h-9 rounded-full border border-primary bg-primary/10 flex items-center justify-center text-[11px] font-label text-primary font-bold transition-all">T</button>
+<button class="w-9 h-9 rounded-full border border-primary bg-primary/10 flex items-center justify-center text-[11px] font-label text-primary font-bold transition-all">W</button>
+<button class="w-9 h-9 rounded-full border border-primary bg-primary/10 flex items-center justify-center text-[11px] font-label text-primary font-bold transition-all">T</button>
+<button class="w-9 h-9 rounded-full border border-primary bg-primary/10 flex items-center justify-center text-[11px] font-label text-primary font-bold transition-all">F</button>
+<button class="w-9 h-9 rounded-full border border-outline-variant/30 flex items-center justify-center text-[11px] font-label text-on-surface-variant/60 hover:border-primary/40 hover:text-primary transition-all">S</button>
 </div>
 </div>
 <!-- Runway Cues Section -->
@@ -113,11 +139,14 @@
 </div>
 </div>
 <div class="flex items-center gap-4">
-<select class="bg-transparent border border-outline-variant/30 rounded-full px-4 py-1.5 text-[10px] font-label uppercase tracking-widest text-on-surface-variant/80 outline-none focus:ring-1 focus:ring-primary/20 appearance-none">
+<div class="relative group/select">
+<select class="bg-transparent border border-outline-variant/30 rounded-full pl-4 pr-8 py-1.5 text-[10px] font-label uppercase tracking-widest text-on-surface-variant/80 outline-none focus:ring-1 focus:ring-secondary/20 appearance-none">
 <option>Distant Bell</option>
 <option>Amber Glow</option>
 <option>Soft Rain</option>
 </select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-[14px] pointer-events-none text-on-surface-variant/50">expand_more</span>
+</div>
 <button class="w-10 h-5 bg-secondary rounded-full relative transition-all">
 <span class="absolute right-0.5 top-0.5 w-4 h-4 bg-background rounded-full"></span>
 </button>
@@ -135,13 +164,16 @@
 </div>
 </div>
 <div class="flex items-center gap-4">
-<select class="bg-transparent border border-outline-variant/30 rounded-full px-4 py-1.5 text-[10px] font-label uppercase tracking-widest text-on-surface-variant/80 outline-none focus:ring-1 focus:ring-primary/20 appearance-none">
+<div class="relative group/select">
+<select class="bg-transparent border border-outline-variant/30 rounded-full pl-4 pr-8 py-1.5 text-[10px] font-label uppercase tracking-widest text-on-surface-variant/80 outline-none focus:ring-1 focus:ring-tertiary/20 appearance-none">
 <option>Low Drone</option>
 <option>White Noise</option>
 <option>Amber Glow</option>
 </select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-[14px] pointer-events-none text-on-surface-variant/50">expand_more</span>
+</div>
 <button class="w-10 h-5 border border-outline-variant/50 rounded-full relative transition-all">
-<span class="absolute left-0.5 top-0.5 w-3.5 h-3.5 bg-outline-variant/50 rounded-full"></span>
+<span class="absolute left-0.5 top-0.5 w-4 h-4 bg-outline-variant/50 rounded-full"></span>
 </button>
 </div>
 </div>
@@ -157,11 +189,14 @@
 </div>
 </div>
 <div class="flex items-center gap-4">
-<select class="bg-transparent border border-outline-variant/30 rounded-full px-4 py-1.5 text-[10px] font-label uppercase tracking-widest text-on-surface-variant/80 outline-none focus:ring-1 focus:ring-primary/20 appearance-none">
+<div class="relative group/select">
+<select class="bg-transparent border border-outline-variant/30 rounded-full pl-4 pr-8 py-1.5 text-[10px] font-label uppercase tracking-widest text-on-surface-variant/80 outline-none focus:ring-1 focus:ring-accent-warm/20 appearance-none">
 <option>Zen Chime</option>
 <option>Nature Sound</option>
 <option>Synth Swell</option>
 </select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-[14px] pointer-events-none text-on-surface-variant/50">expand_more</span>
+</div>
 <button class="w-10 h-5 bg-accent-warm rounded-full relative transition-all">
 <span class="absolute right-0.5 top-0.5 w-4 h-4 bg-background rounded-full"></span>
 </button>
@@ -173,7 +208,7 @@
 <button class="w-full h-16 bg-primary rounded-full text-background font-bold text-lg tracking-tight active:scale-[0.98] transition-all shadow-xl shadow-primary/10">
                     Initialize Block
                 </button>
-<button class="w-full h-8 text-on-surface-variant/40 font-label text-[10px] uppercase tracking-[0.3em] hover:text-primary transition-colors">
+<button class="w-full h-8 text-on-surface-variant/40 font-label text-[10px] uppercase tracking-[0.3em] hover:text-primary transition-colors text-center">
                     Discard Draft
                 </button>
 </div>

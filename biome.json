@@ -9,6 +9,7 @@
       "!**/node_modules",
       "!**/.expo",
       "!**/.expo",
+      "!**/coverage",
       "!designs/html",
       "!**/dist-web",
       "!**/dist-web-dev"

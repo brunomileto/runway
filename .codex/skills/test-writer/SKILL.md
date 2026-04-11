@@ -1,6 +1,7 @@
 ---
 name: "test-writer"
-description: "Implement an approved test plan as pytest code, verify it, and hand off to atomic-committer for the test commit."
+description: "Implement an approved test plan as test code and verify it"
+allowed-tools: Bash, Edit, Glob, Grep, Read, Write, TaskCreate, TaskGet, TaskList, TaskUpdate
 ---
 
-**To know what and how to do, check "./.ai/prompts/test-writer.md" file. Your instructions are there.**
+**To know what and how to do, check "./.ai/commands/test-writer.md". Your instructions are there!**

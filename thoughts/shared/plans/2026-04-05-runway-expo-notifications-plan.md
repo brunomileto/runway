@@ -4,7 +4,7 @@
 
 **Architecture:** The app is split into four downward-dependent layers — pure domain logic, a thin expo-notifications delivery boundary, a storage and orchestration layer (AsyncStorage), and a UI layer of thin screens backed by hooks. Every task delivers one working end-to-end capability so the app is always in a shippable state after each commit.
 
-**Tech Stack:** React Native, Expo SDK 55, Expo Router, TypeScript strict, NativeWind v4, AsyncStorage, expo-notifications (to be added), expo-av, expo-linear-gradient, Biome.
+**Tech Stack:** React Native, Expo SDK 54.0.2, Expo Router, TypeScript strict, NativeWind v4, AsyncStorage, expo-notifications (to be added), expo-av, expo-linear-gradient, Biome.
 
 **Files:**
 
@@ -77,7 +77,7 @@ Before any tasks: the four design-system colour sets used across screens share a
 **What to build:**
 
 `package.json`:
-- Add `"expo-notifications": "~0.30.0"` to `dependencies` (Expo SDK 55 compatible version). Run `pnpm install` after editing.
+- Add `"expo-notifications": "~0.30.0"` to `dependencies` (Expo SDK 54.0.2 compatible version). Run `pnpm install` after editing.
 
 `app.json`:
 - Add `"expo-notifications"` to the `plugins` array (before `expo-router`).
@@ -517,7 +517,7 @@ Form fields (`space-y-12`):
    - Start Time and End Time columns. Each: label in same style, `TextInput` with value `draft.startTime`/`draft.endTime`, `text-4xl font-headline text-primary`, `border-b border-outline-variant/30 pb-4`. Value format: `"HH:MM"` (24-hour, two-digit).
    - On press: opens a time picker. Use `DateTimePicker` from `@react-native-community/datetimepicker` (not in dependencies — note in task: add `@react-native-community/datetimepicker` to package.json as well). Opens in `time` mode. On change: formats as `"HH:MM"` and updates draft.
 
-   Note: `@react-native-community/datetimepicker` must be added to `package.json` (check Expo SDK 55 compatible version `~8.x`). Add it alongside the expo-notifications in this task's install step.
+   Note: `@react-native-community/datetimepicker` must be added to `package.json` (check Expo SDK 54.0.2 compatible version `~8.x`). Add it alongside the expo-notifications in this task's install step.
 
 4. Recurrence row (`space-y-4`):
    - Label: `"Recurrence"` — same style.

@@ -2,14 +2,13 @@
   "$schema": "https://unpkg.com/knip@latest/schema.json",
   "entry": ["App.tsx"],
   "project": ["**/*.{ts,tsx}"],
+  "ignoreIssues": {
+    "src/domain/types.ts": ["exports", "types"],
+    "src/notifications/notificationService.ts": ["exports"]
+  },
   "ignoreDependencies": [
-    "@expo-google-fonts/manrope",
-    "@expo-google-fonts/noto-serif",
-    "@react-native-async-storage/async-storage",
     "@react-navigation/bottom-tabs",
     "expo-av",
-    "expo-blur",
-    "expo-linear-gradient",
     "expo-updates",
     "ts-node",
     "tsx"

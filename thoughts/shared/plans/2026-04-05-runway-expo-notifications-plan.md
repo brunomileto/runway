@@ -386,6 +386,7 @@ Section 4 — Next block (`mt-32 w-full max-w-lg border-t border-outline-variant
 
 `src/hooks/useBlocks.ts`:
 - `useBlocks(): { blocks: Block[]; loading: boolean; error: Error | null; saveBlock: (block: Block) => Promise<{ schedulingError: boolean }>; deleteBlock: (id: string) => Promise<void> }` — loads blocks from `blocksStorage.loadBlocks()` on mount.
+- After `useBlocks()` is wired to `Block` types plus `notificationService.scheduleNotification` and `notificationService.cancelNotifications`, remove the temporary `knip.json` ignore entries for `src/domain/types.ts` and `src/notifications/notificationService.ts`.
 - `saveBlock(block: Block): Promise<{ schedulingError: boolean }>`:
   1. Load current blocks from storage.
   2. Cancel any existing `notificationIds` on the block via `notificationService.cancelNotifications`. If cancellation throws, log but continue.

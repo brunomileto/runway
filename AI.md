@@ -137,6 +137,7 @@ SONAR_TOKEN        # SonarQube auth token -- generate at http://localhost:9000/a
 ## Never Do
 
 - Never edit files under `designs/`. They are design-source references, not implementation files.
+- Never skip, ignore, or remove checks in config files just to make `make check` pass. Fix the underlying issue, or stop and ask the user before weakening config.
 
 ---
 

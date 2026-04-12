@@ -8,9 +8,9 @@
     "platforms": ["ios", "web"],
     "assetBundlePatterns": ["**/*"],
     "plugins": [
+      "expo-notifications",
       "expo-router",
       "expo-font",
-      "./modules/runway-alarm/app.plugin.js",
       [
         "expo-build-properties",
         {

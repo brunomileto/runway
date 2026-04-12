@@ -149,6 +149,7 @@ SONAR_TOKEN        # SonarQube auth token -- generate at http://localhost:9000/a
 - **Knip must reflect the current scaffold, not future tasks:** Early tasks intentionally install dependencies before the `app/` tree exists. Point Knip at the real current entrypoint (`App.tsx`) and ignore task-approved packages that are preinstalled for later screens, or `make check` will fail on expected-but-not-yet-used dependencies.
 - **Sonar sources must not assume `src/` exists:** This scaffold starts with `App.tsx` at the repo root and may add `app/` and `src/` later. If `sonar-project.properties` hardcodes `sonar.sources=src`, Sonar will fail before analysis begins. Prefer `sonar.sources=.` with explicit exclusions for non-source directories.
 - **Exclude scaffold files from Sonar coverage gates:** Before the app screens and tests exist, Sonar can fail the quality gate on uncovered bootstrap/config files even when there are no actionable issues. Keep `sonar.coverage.exclusions` aligned with scaffold-only files until real app code and tests replace them.
+- **Expo Winter polyfill warnings fire before `setupFilesAfterEnv`:** Importing Expo modules in Jest can emit `Failed to set polyfill...` console noise before `jest.setup.ts` runs. If those warnings need suppression or instrumentation, do it from a `setupFiles` entry instead of relying on `setupFilesAfterEnv`.
 
 ---
 

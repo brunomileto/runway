@@ -23,6 +23,12 @@ If either is missing, ask for it before proceeding.
 
 ---
 
+## Known Hurdles
+
+- **Do not promote implementation artifacts into requirements:** When deriving a test plan from spec plus diff, treat file paths, helper names, route-group names, and other implementation artifacts as surface clues only. Expected behavior must stay requirement-level and user-visible unless the spec explicitly requires the exact internal identifier. Otherwise the plan can validate the current implementation shape while missing real runtime failures.
+
+---
+
 ## Checklist
 
 Complete these in order. Do not skip steps, do not reorder them.

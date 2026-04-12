@@ -35,6 +35,13 @@ Read to understand:
 - What errors they throw
 - What setup, providers, or navigation context they require
 
+While reading the plan and interfaces, identify any requirement that is about **successful destination resolution**, not just dispatching an intent. Common signals:
+- "lands on", "enters", "opens", "shows the next screen", "returns to the list", "renders the shell"
+- "without 404", "without routing error", "without unmatched-route fallback", "without blank screen"
+- multi-step flows where state is saved and then a new surface must actually render
+
+These requirements create an **integration obligation**. A spy on `navigate`, `push`, `replace`, or similar only proves that the component requested navigation. It does **not** prove that the app can resolve and render the destination correctly.
+
 Do **not** read to understand the internal logic. You are testing that requirements are satisfied, not that the code does what it does. If you find yourself thinking "the implementation does X so I should test for X" — stop. Go back to the test plan and spec.
 
 ---
@@ -120,7 +127,14 @@ This is the right place for DRY in tests — same assertion, multiple data point
 
 Do not create a helper to save 2 lines of setup that makes the test harder to read. Duplication in tests is often better than the wrong abstraction.
 
-**Mock only at system boundaries** — external APIs (use MSW or jest.mock for native modules), network calls, AsyncStorage, device sensors, navigation. Do not mock internal functions or hooks. If you feel the urge to mock an internal hook, the design has a boundary problem — flag it.
+**Mock only at system boundaries** — external APIs (use MSW or jest.mock for native modules), network calls, AsyncStorage, device sensors, and navigation libraries when the requirement is only "dispatches the navigation intent". Do not mock internal functions or hooks. If you feel the urge to mock an internal hook, the design has a boundary problem — flag it.
+
+**Navigation intent vs destination resolution** — treat these as different assertions:
+- If the requirement is "pressing X calls navigate/replace/back", a router spy is acceptable.
+- If the requirement is "the user lands on screen Y", "the shell opens", "details page is shown", or "no 404/unmatched route appears", you must use the real routing/navigation test harness (or the closest framework-supported equivalent) for at least one test that proves the destination actually renders.
+- When a plan row mentions both a state transition and a destination outcome, the destination outcome is not covered until the rendered result is asserted.
+
+In other words: **a mocked router proves intent; a mounted router proves resolution.** Do not claim full coverage of a route-flow requirement with only mocked navigation calls.
 
 **Test for behavior, not implementation** — assert what renders on screen, what callbacks fire, or what observable state changes. Do not assert internal hook state or implementation details. Prefer `screen.getByText` / `screen.getByRole` over `getByTestId`. Use `userEvent` over `fireEvent` when available.
 
@@ -162,6 +176,7 @@ Before moving to finish the changes:
 - Does every test name describe the scenario clearly?
 - Can you understand what each test is doing without reading the implementation?
 - Are error conditions and edge cases tested explicitly, not just happy paths?
+- If any requirement involved routing or moving between screens, did at least one test prove the destination renders successfully rather than only asserting that a navigation function was called?
 - Is there any shared mutable state between tests?
 - Any `// TODO`, `// FIXME`, or commented-out tests left behind?
 - Would the tests still make sense if the implementation were rewritten from scratch?

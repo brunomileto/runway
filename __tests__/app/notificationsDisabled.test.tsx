@@ -1,8 +1,9 @@
-import React from "react";
+import type React from "react";
 import { Linking, View } from "react-native";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 
 import NotificationsDisabledScreen from "../../app/notifications-disabled";
+import type { AppSettings } from "../../src/domain/types";
 import * as useSettingsModule from "../../src/hooks/useSettings";
 
 const mockRouterBack = jest.fn();
@@ -25,7 +26,6 @@ jest.mock("@expo/vector-icons", () => ({
 jest.mock("expo-blur", () => ({
   __esModule: true,
   BlurView: ({ children }: { children?: React.ReactNode }) => {
-    const React = require("react");
     const { View } = require("react-native");
 
     return <View>{children}</View>;
@@ -33,7 +33,6 @@ jest.mock("expo-blur", () => ({
 }));
 
 jest.mock("react-native-safe-area-context", () => {
-  const React = require("react");
   const { View } = require("react-native");
 
   return {
@@ -65,7 +64,7 @@ function NarrowViewport({ children }: { children: React.ReactNode }): React.JSX.
 describe("NotificationsDisabledScreen", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.spyOn(Linking, "openURL").mockResolvedValue();
+    jest.spyOn(Linking, "openURL").mockResolvedValue("app-settings:");
     useSettingsMock.mockReturnValue({
       loading: false,
       error: null,
@@ -103,7 +102,7 @@ describe("NotificationsDisabledScreen", () => {
     });
 
     await waitFor(() => {
-      expect(mockRouterReplace).toHaveBeenCalledWith("/(tabs)");
+      expect(mockRouterReplace).toHaveBeenCalledWith("/now");
     });
 
     expect(mockSaveSettings).not.toHaveBeenCalled();
@@ -137,12 +136,17 @@ describe("NotificationsDisabledScreen", () => {
         hapticsEnabled: true,
         fadeInEnabled: false,
       });
-      expect(mockRouterReplace).toHaveBeenCalledWith("/(tabs)");
+      expect(mockRouterReplace).toHaveBeenCalledWith("/now");
     });
   });
 
   it("becomes safe to continue once settings finish loading from defaults", async () => {
-    let currentState = {
+    let currentState: {
+      loading: boolean;
+      error: Error | null;
+      settings: AppSettings | null;
+      saveSettings: typeof mockSaveSettings;
+    } = {
       loading: true,
       error: null,
       settings: null,
@@ -179,7 +183,7 @@ describe("NotificationsDisabledScreen", () => {
 
     await waitFor(() => {
       expect(mockSaveSettings).toHaveBeenCalled();
-      expect(mockRouterReplace).toHaveBeenCalledWith("/(tabs)");
+      expect(mockRouterReplace).toHaveBeenCalledWith("/now");
     });
   });
 

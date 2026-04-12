@@ -3,6 +3,10 @@ import { BlurView } from "expo-blur";
 import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+export const unstable_settings = {
+  initialRouteName: "now",
+};
+
 function renderTabBarBackground(): React.JSX.Element {
   return <BlurView intensity={35} tint="dark" style={{ flex: 1 }} />;
 }

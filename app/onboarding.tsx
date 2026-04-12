@@ -10,7 +10,7 @@ import { useSettings } from "../src/hooks/useSettings";
 import { DEFAULT_SETTINGS } from "../src/storage/settingsStorage";
 
 const NOTIFICATIONS_DISABLED_ROUTE = "/notifications-disabled" as Href;
-const TAB_SHELL_ROUTE = "/(tabs)" as Href;
+const TAB_SHELL_ROUTE = "/now" as Href;
 
 function createOnboardingCompleteSettings(settings: AppSettings | null): AppSettings {
   return {

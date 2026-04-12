@@ -56,7 +56,7 @@ describe("notificationService", () => {
 
   it("maps non-granted and non-denied permission checks to undetermined", async () => {
     getPermissionsAsyncMock.mockResolvedValueOnce({
-      status: Notifications.PermissionStatus.PROVISIONAL,
+      status: "provisional" as Notifications.PermissionStatus,
     } as Notifications.NotificationPermissionsStatus);
 
     await expect(checkPermission()).resolves.toBe("undetermined");

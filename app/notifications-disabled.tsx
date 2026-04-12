@@ -10,7 +10,7 @@ import type { AppSettings } from "../src/domain/types";
 import { useSettings } from "../src/hooks/useSettings";
 import { DEFAULT_SETTINGS } from "../src/storage/settingsStorage";
 
-const TAB_SHELL_ROUTE = "/(tabs)" as Href;
+const TAB_SHELL_ROUTE = "/now" as Href;
 
 function buildCompletedSettings(settings: AppSettings | null): AppSettings {
   return {

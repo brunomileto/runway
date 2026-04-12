@@ -1,10 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-import {
-  DEFAULT_SETTINGS,
-  loadSettings,
-  saveSettings,
-} from "../../src/storage/settingsStorage";
+import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "../../src/storage/settingsStorage";
 
 jest.mock("@react-native-async-storage/async-storage", () => ({
   __esModule: true,
@@ -53,10 +49,7 @@ describe("settingsStorage", () => {
 
     await expect(saveSettings(SAVED_SETTINGS)).resolves.toBeUndefined();
 
-    expect(setItemMock).toHaveBeenCalledWith(
-      "runway:settings",
-      JSON.stringify(SAVED_SETTINGS),
-    );
+    expect(setItemMock).toHaveBeenCalledWith("runway:settings", JSON.stringify(SAVED_SETTINGS));
   });
 
   it("returns defaults when stored JSON is malformed", async () => {

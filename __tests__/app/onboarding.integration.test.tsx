@@ -1,6 +1,20 @@
-import React from "react";
-import { renderRouter, screen, userEvent, waitFor } from "expo-router/testing-library";
+import type React from "react";
+import { Stack } from "expo-router";
+import {
+  renderRouter,
+  screen,
+  userEvent,
+  waitFor,
+  type MockContextConfig,
+} from "expo-router/testing-library";
 
+import NotificationsDisabledScreen from "../../app/notifications-disabled";
+import OnboardingScreen from "../../app/onboarding";
+import TabsLayout, { unstable_settings as tabsUnstableSettings } from "../../app/(tabs)/_layout";
+import BlocksScreen from "../../app/(tabs)/blocks";
+import NowScreen from "../../app/(tabs)/now";
+import SoundsScreen from "../../app/(tabs)/sounds";
+import WeeklyScreen from "../../app/(tabs)/weekly";
 import * as useNotificationPermissionModule from "../../src/hooks/useNotificationPermission";
 import * as useSettingsModule from "../../src/hooks/useSettings";
 
@@ -18,7 +32,6 @@ jest.mock("@expo/vector-icons", () => ({
 jest.mock("expo-blur", () => ({
   __esModule: true,
   BlurView: ({ children }: { children?: React.ReactNode }) => {
-    const React = require("react");
     const { View } = require("react-native");
 
     return <View>{children}</View>;
@@ -28,7 +41,6 @@ jest.mock("expo-blur", () => ({
 jest.mock("expo-linear-gradient", () => ({
   __esModule: true,
   LinearGradient: ({ children }: { children?: React.ReactNode }) => {
-    const React = require("react");
     const { View } = require("react-native");
 
     return <View>{children}</View>;
@@ -61,6 +73,26 @@ const useSettingsMock = jest.mocked(useSettingsModule.useSettings);
 const mockRequestPermission = jest.fn<Promise<"granted" | "denied">, []>();
 const mockSaveSettings = jest.fn<Promise<void>, [unknown]>();
 
+function TestRootLayout(): React.JSX.Element {
+  return <Stack screenOptions={{ headerShown: false }} />;
+}
+
+function createTask2RouterContext(): MockContextConfig {
+  return {
+    _layout: TestRootLayout,
+    onboarding: OnboardingScreen,
+    "notifications-disabled": NotificationsDisabledScreen,
+    "(tabs)/_layout": {
+      default: TabsLayout,
+      unstable_settings: tabsUnstableSettings,
+    },
+    "(tabs)/now": NowScreen,
+    "(tabs)/blocks": BlocksScreen,
+    "(tabs)/weekly": WeeklyScreen,
+    "(tabs)/sounds": SoundsScreen,
+  };
+}
+
 describe("onboarding integration", () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -86,7 +118,7 @@ describe("onboarding integration", () => {
   it("lands in the main app shell after a granted onboarding CTA", async () => {
     mockRequestPermission.mockResolvedValueOnce("granted");
 
-    renderRouter("./app", { initialUrl: "/onboarding" });
+    renderRouter(createTask2RouterContext(), { initialUrl: "/onboarding" });
 
     await userEvent.press(screen.getByText("Allow & Begin"));
 
@@ -101,7 +133,7 @@ describe("onboarding integration", () => {
   it("lands in degraded mode after a denied onboarding CTA", async () => {
     mockRequestPermission.mockResolvedValueOnce("denied");
 
-    renderRouter("./app", { initialUrl: "/onboarding" });
+    renderRouter(createTask2RouterContext(), { initialUrl: "/onboarding" });
 
     await userEvent.press(screen.getByText("Allow & Begin"));
 

@@ -1,6 +1,19 @@
-import React from "react";
-import { renderRouter, screen, userEvent, waitFor } from "expo-router/testing-library";
+import type React from "react";
+import { Stack } from "expo-router";
+import {
+  renderRouter,
+  screen,
+  userEvent,
+  waitFor,
+  type MockContextConfig,
+} from "expo-router/testing-library";
 
+import NotificationsDisabledScreen from "../../app/notifications-disabled";
+import TabsLayout, { unstable_settings as tabsUnstableSettings } from "../../app/(tabs)/_layout";
+import BlocksScreen from "../../app/(tabs)/blocks";
+import NowScreen from "../../app/(tabs)/now";
+import SoundsScreen from "../../app/(tabs)/sounds";
+import WeeklyScreen from "../../app/(tabs)/weekly";
 import * as useSettingsModule from "../../src/hooks/useSettings";
 
 jest.mock("expo-font", () => ({
@@ -17,7 +30,6 @@ jest.mock("@expo/vector-icons", () => ({
 jest.mock("expo-blur", () => ({
   __esModule: true,
   BlurView: ({ children }: { children?: React.ReactNode }) => {
-    const React = require("react");
     const { View } = require("react-native");
 
     return <View>{children}</View>;
@@ -27,7 +39,6 @@ jest.mock("expo-blur", () => ({
 jest.mock("expo-linear-gradient", () => ({
   __esModule: true,
   LinearGradient: ({ children }: { children?: React.ReactNode }) => {
-    const React = require("react");
     const { View } = require("react-native");
 
     return <View>{children}</View>;
@@ -50,6 +61,25 @@ jest.mock("../../src/hooks/useSettings", () => ({
 const useSettingsMock = jest.mocked(useSettingsModule.useSettings);
 const mockSaveSettings = jest.fn<Promise<void>, [unknown]>();
 
+function TestRootLayout(): React.JSX.Element {
+  return <Stack screenOptions={{ headerShown: false }} />;
+}
+
+function createTask2RouterContext(): MockContextConfig {
+  return {
+    _layout: TestRootLayout,
+    "notifications-disabled": NotificationsDisabledScreen,
+    "(tabs)/_layout": {
+      default: TabsLayout,
+      unstable_settings: tabsUnstableSettings,
+    },
+    "(tabs)/now": NowScreen,
+    "(tabs)/blocks": BlocksScreen,
+    "(tabs)/weekly": WeeklyScreen,
+    "(tabs)/sounds": SoundsScreen,
+  };
+}
+
 describe("notifications-disabled integration", () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -70,7 +100,7 @@ describe("notifications-disabled integration", () => {
       saveSettings: mockSaveSettings,
     });
 
-    renderRouter("./app", { initialUrl: "/notifications-disabled" });
+    renderRouter(createTask2RouterContext(), { initialUrl: "/notifications-disabled" });
 
     await userEvent.press(screen.getByText("Maybe Later"));
 
@@ -96,7 +126,7 @@ describe("notifications-disabled integration", () => {
       saveSettings: mockSaveSettings,
     });
 
-    renderRouter("./app", { initialUrl: "/notifications-disabled" });
+    renderRouter(createTask2RouterContext(), { initialUrl: "/notifications-disabled" });
 
     await userEvent.press(screen.getByText("Maybe Later"));
 

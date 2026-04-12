@@ -1,7 +1,16 @@
-import React from "react";
+import type React from "react";
 import { Platform } from "react-native";
-import { renderRouter, screen, waitFor } from "expo-router/testing-library";
+import { Stack } from "expo-router";
+import { renderRouter, screen, waitFor, type MockContextConfig } from "expo-router/testing-library";
 
+import NotificationsDisabledScreen from "../../app/notifications-disabled";
+import OnboardingScreen from "../../app/onboarding";
+import TabsLayout, { unstable_settings as tabsUnstableSettings } from "../../app/(tabs)/_layout";
+import BlocksScreen from "../../app/(tabs)/blocks";
+import IndexScreen from "../../app/index";
+import NowScreen from "../../app/(tabs)/now";
+import SoundsScreen from "../../app/(tabs)/sounds";
+import WeeklyScreen from "../../app/(tabs)/weekly";
 import * as notificationService from "../../src/notifications/notificationService";
 import * as settingsStorage from "../../src/storage/settingsStorage";
 
@@ -19,7 +28,6 @@ jest.mock("@expo/vector-icons", () => ({
 jest.mock("expo-blur", () => ({
   __esModule: true,
   BlurView: ({ children }: { children?: React.ReactNode }) => {
-    const React = require("react");
     const { View } = require("react-native");
 
     return <View>{children}</View>;
@@ -29,7 +37,6 @@ jest.mock("expo-blur", () => ({
 jest.mock("expo-linear-gradient", () => ({
   __esModule: true,
   LinearGradient: ({ children }: { children?: React.ReactNode }) => {
-    const React = require("react");
     const { View } = require("react-native");
 
     return <View>{children}</View>;
@@ -66,6 +73,27 @@ jest.mock("../../src/notifications/notificationService", () => ({
 const loadSettingsMock = jest.mocked(settingsStorage.loadSettings);
 const checkPermissionMock = jest.mocked(notificationService.checkPermission);
 
+function TestRootLayout(): React.JSX.Element {
+  return <Stack screenOptions={{ headerShown: false }} />;
+}
+
+function createTask2RouterContext(): MockContextConfig {
+  return {
+    _layout: TestRootLayout,
+    index: IndexScreen,
+    onboarding: OnboardingScreen,
+    "notifications-disabled": NotificationsDisabledScreen,
+    "(tabs)/_layout": {
+      default: TabsLayout,
+      unstable_settings: tabsUnstableSettings,
+    },
+    "(tabs)/now": NowScreen,
+    "(tabs)/blocks": BlocksScreen,
+    "(tabs)/weekly": WeeklyScreen,
+    "(tabs)/sounds": SoundsScreen,
+  };
+}
+
 function setPlatformVersion(version: string | number): void {
   Object.defineProperty(Platform, "Version", {
     configurable: true,
@@ -89,7 +117,7 @@ describe("startup routing integration", () => {
     });
     checkPermissionMock.mockResolvedValue("granted");
 
-    renderRouter("./app", { initialUrl: "/" });
+    renderRouter(createTask2RouterContext(), { initialUrl: "/" });
 
     await waitFor(() => {
       expect(screen.getByText("Welcome to Runway")).toBeTruthy();
@@ -106,7 +134,7 @@ describe("startup routing integration", () => {
     });
     checkPermissionMock.mockResolvedValue("denied");
 
-    renderRouter("./app", { initialUrl: "/" });
+    renderRouter(createTask2RouterContext(), { initialUrl: "/" });
 
     await waitFor(() => {
       expect(screen.getByText("Reminders Paused")).toBeTruthy();
@@ -123,7 +151,7 @@ describe("startup routing integration", () => {
     });
     checkPermissionMock.mockResolvedValue("granted");
 
-    renderRouter("./app", { initialUrl: "/" });
+    renderRouter(createTask2RouterContext(), { initialUrl: "/" });
 
     await waitFor(() => {
       expect(screen.getAllByText("Now").length).toBeGreaterThan(0);

@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { render, screen } from "@testing-library/react-native";
 
 import RootLayout from "../../app/_layout";
@@ -26,7 +26,6 @@ jest.mock("@expo-google-fonts/noto-serif", () => ({
 }));
 
 jest.mock("react-native-safe-area-context", () => {
-  const React = require("react");
   const { View } = require("react-native");
 
   return {
@@ -38,7 +37,6 @@ jest.mock("react-native-safe-area-context", () => {
 });
 
 jest.mock("expo-router", () => {
-  const React = require("react");
   const { View } = require("react-native");
 
   function Stack({

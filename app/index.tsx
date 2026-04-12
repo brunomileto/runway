@@ -9,7 +9,7 @@ import { checkPermission } from "../src/notifications/notificationService";
 import { loadSettings } from "../src/storage/settingsStorage";
 
 const NOTIFICATIONS_DISABLED_ROUTE = "/notifications-disabled" as Href;
-const TAB_SHELL_ROUTE = "/(tabs)" as Href;
+const TAB_SHELL_ROUTE = "/now" as Href;
 const UNSUPPORTED_DEVICE_ROUTE = "/unsupported-device" as Href;
 
 function parseIosMajorVersion(version: string | number): number {

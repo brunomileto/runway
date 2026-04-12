@@ -1,4 +1,3 @@
-import React from "react";
 import { render, waitFor } from "@testing-library/react-native";
 import { Platform } from "react-native";
 
@@ -105,25 +104,25 @@ describe("IndexScreen", () => {
     });
   });
 
-  it.each(["granted", "undetermined"] as const)(
-    "routes onboarded users with %s permission into the tab shell",
-    async (permissionStatus) => {
-      loadSettingsMock.mockResolvedValueOnce({
-        onboardingComplete: true,
-        defaultSoundProfileId: null,
-        volume: 0.64,
-        hapticsEnabled: true,
-        fadeInEnabled: false,
-      });
-      checkPermissionMock.mockResolvedValueOnce(permissionStatus);
+  it.each([
+    "granted",
+    "undetermined",
+  ] as const)("routes onboarded users with %s permission into the tab shell", async (permissionStatus) => {
+    loadSettingsMock.mockResolvedValueOnce({
+      onboardingComplete: true,
+      defaultSoundProfileId: null,
+      volume: 0.64,
+      hapticsEnabled: true,
+      fadeInEnabled: false,
+    });
+    checkPermissionMock.mockResolvedValueOnce(permissionStatus);
 
-      render(<IndexScreen />);
+    render(<IndexScreen />);
 
-      await waitFor(() => {
-        expect(mockRouterReplace).toHaveBeenCalledWith("/(tabs)");
-      });
-    },
-  );
+    await waitFor(() => {
+      expect(mockRouterReplace).toHaveBeenCalledWith("/now");
+    });
+  });
 
   it("routes unsupported numeric iOS versions to the unsupported-device screen", async () => {
     setPlatformVersion(25);
@@ -149,7 +148,7 @@ describe("IndexScreen", () => {
     render(<IndexScreen />);
 
     await waitFor(() => {
-      expect(mockRouterReplace).toHaveBeenCalledWith("/(tabs)");
+      expect(mockRouterReplace).toHaveBeenCalledWith("/now");
     });
   });
 

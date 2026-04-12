@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { Platform, View } from "react-native";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
@@ -22,7 +22,6 @@ jest.mock("@expo/vector-icons", () => ({
 jest.mock("expo-blur", () => ({
   __esModule: true,
   BlurView: ({ children }: { children?: React.ReactNode }) => {
-    const React = require("react");
     const { View } = require("react-native");
 
     return <View>{children}</View>;
@@ -32,7 +31,6 @@ jest.mock("expo-blur", () => ({
 jest.mock("expo-linear-gradient", () => ({
   __esModule: true,
   LinearGradient: ({ children }: { children?: React.ReactNode }) => {
-    const React = require("react");
     const { View } = require("react-native");
 
     return <View>{children}</View>;
@@ -40,7 +38,6 @@ jest.mock("expo-linear-gradient", () => ({
 }));
 
 jest.mock("react-native-safe-area-context", () => {
-  const React = require("react");
   const { View } = require("react-native");
 
   return {

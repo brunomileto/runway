@@ -1,7 +1,7 @@
-import React from "react";
+import type React from "react";
 import { render } from "@testing-library/react-native";
 
-import TabsLayout from "../../app/(tabs)/_layout";
+import TabsLayout, { unstable_settings } from "../../app/(tabs)/_layout";
 
 const mockTabScreens: Array<{ name: string; options: { title: string } }> = [];
 let mockTabsScreenOptions:
@@ -16,7 +16,6 @@ let mockTabsScreenOptions:
   | undefined;
 
 jest.mock("expo-blur", () => {
-  const React = require("react");
   const { View } = require("react-native");
 
   return {
@@ -37,7 +36,6 @@ jest.mock("react-native-safe-area-context", () => ({
 }));
 
 jest.mock("expo-router", () => {
-  const React = require("react");
   const { View } = require("react-native");
 
   function Tabs({
@@ -52,13 +50,7 @@ jest.mock("expo-router", () => {
     return <View testID="tabs-layout">{children}</View>;
   }
 
-  Tabs.Screen = ({
-    name,
-    options,
-  }: {
-    name: string;
-    options: { title: string };
-  }): null => {
+  Tabs.Screen = ({ name, options }: { name: string; options: { title: string } }): null => {
     mockTabScreens.push({ name, options });
 
     return null;
@@ -80,6 +72,9 @@ describe("TabsLayout", () => {
   it("registers the four task-2 tabs in order with shell styling hooks", () => {
     render(<TabsLayout />);
 
+    expect(unstable_settings).toEqual({
+      initialRouteName: "now",
+    });
     expect(mockTabScreens).toMatchObject([
       { name: "now", options: { title: "Now" } },
       { name: "blocks", options: { title: "Blocks" } },

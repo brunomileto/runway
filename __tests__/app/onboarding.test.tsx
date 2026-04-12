@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { View } from "react-native";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 
@@ -23,7 +23,6 @@ jest.mock("@expo/vector-icons", () => ({
 jest.mock("expo-linear-gradient", () => ({
   __esModule: true,
   LinearGradient: ({ children }: { children?: React.ReactNode }) => {
-    const React = require("react");
     const { View } = require("react-native");
 
     return <View>{children}</View>;
@@ -103,7 +102,7 @@ describe("OnboardingScreen", () => {
         hapticsEnabled: true,
         fadeInEnabled: false,
       });
-      expect(mockRouterReplace).toHaveBeenCalledWith("/(tabs)");
+      expect(mockRouterReplace).toHaveBeenCalledWith("/now");
     });
   });
 

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [ "${SKIP_CI:-0}" = "1" ]; then
+    echo "SKIP_CI=1 — skipping post-commit checks"
+    exit 0
+fi
+
 uv run python "$(git rev-parse --show-toplevel)/scripts/refactor_check.py"

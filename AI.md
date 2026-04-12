@@ -150,6 +150,7 @@ SONAR_TOKEN        # SonarQube auth token -- generate at http://localhost:9000/a
 - **Sonar sources must not assume `src/` exists:** This scaffold starts with `App.tsx` at the repo root and may add `app/` and `src/` later. If `sonar-project.properties` hardcodes `sonar.sources=src`, Sonar will fail before analysis begins. Prefer `sonar.sources=.` with explicit exclusions for non-source directories.
 - **Exclude scaffold files from Sonar coverage gates:** Before the app screens and tests exist, Sonar can fail the quality gate on uncovered bootstrap/config files even when there are no actionable issues. Keep `sonar.coverage.exclusions` aligned with scaffold-only files until real app code and tests replace them.
 - **Expo Winter polyfill warnings fire before `setupFilesAfterEnv`:** Importing Expo modules in Jest can emit `Failed to set polyfill...` console noise before `jest.setup.ts` runs. If those warnings need suppression or instrumentation, do it from a `setupFiles` entry instead of relying on `setupFilesAfterEnv`.
+- **Expo Router route groups are not concrete destinations:** Imperative navigation to a group path like `"/(tabs)"` can land on the unmatched-route screen even when the layout has an initial route. Navigate to a real child screen such as `"/now"` instead, and use `unstable_settings.initialRouteName` only to define the group's default child.
 
 ---
 

@@ -1,5 +1,6 @@
 import "@expo/metro-runtime";
 import React from "react";
+import "./global.css";
 
 import { registerRootComponent } from "expo";
 

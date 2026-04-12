@@ -1,5 +1,6 @@
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
+import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { Platform, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -7,9 +8,14 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function UnsupportedDeviceScreen(): React.JSX.Element {
   return (
     <SafeAreaView className="flex-1 bg-surface">
-      <View className="absolute bottom-0 left-0 right-0 h-[265px] bg-surface-container-low/40" />
       <View className="absolute right-[-10%] top-20 h-[40%] w-[40%] rounded-full bg-primary/5 blur-[120px]" />
       <View className="absolute bottom-20 left-[-5%] h-[30%] w-[30%] rounded-full bg-warm-sand/5 blur-[100px]" />
+      <LinearGradient
+        className="absolute bottom-0 left-0 right-0 h-[265px]"
+        colors={["rgba(17, 20, 24, 0.4)", "rgba(17, 20, 24, 0)"]}
+        start={{ x: 0.5, y: 1 }}
+        end={{ x: 0.5, y: 0 }}
+      />
 
       <View className="absolute left-0 right-0 top-0 z-10">
         <BlurView intensity={30} tint="dark" className="px-10">
@@ -27,7 +33,7 @@ export default function UnsupportedDeviceScreen(): React.JSX.Element {
         <View className="mt-16 w-full max-w-xl items-center gap-12">
           <View className="relative items-center justify-center">
             <View className="absolute inset-0 rounded-full bg-warm-sand/5 blur-[80px] scale-150" />
-            <Ionicons name="alert-circle-outline" size={64} color="#E3C38A" />
+            <MaterialIcons name="error-outline" size={64} color="#E3C38A" />
           </View>
 
           <View className="items-center gap-6 px-4">
@@ -56,7 +62,7 @@ export default function UnsupportedDeviceScreen(): React.JSX.Element {
                 <Text className="border-b border-warm-sand/20 font-headline text-lg tracking-wide text-warm-sand">
                   Learn More
                 </Text>
-                <Ionicons name="arrow-up-outline" size={14} color="#E3C38A" />
+                <MaterialIcons name="north-east" size={14} color="#E3C38A" />
               </View>
             </Pressable>
             <Text className="max-w-xs text-center font-body text-sm italic text-on-surface-variant/60">

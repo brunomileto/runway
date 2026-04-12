@@ -1,4 +1,4 @@
-import { Ionicons, MaterialIcons } from "@expo/vector-icons";
+import { MaterialIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import type { Href } from "expo-router";
@@ -10,17 +10,18 @@ import { useSettings } from "../src/hooks/useSettings";
 import { DEFAULT_SETTINGS } from "../src/storage/settingsStorage";
 
 const NOTIFICATIONS_DISABLED_ROUTE = "/notifications-disabled" as Href;
+const TAB_SHELL_ROUTE = "/(tabs)" as Href;
 
-function createOnboardingCompleteSettings(onboardingComplete: boolean): AppSettings {
+function createOnboardingCompleteSettings(settings: AppSettings | null): AppSettings {
   return {
-    ...DEFAULT_SETTINGS,
-    onboardingComplete,
+    ...(settings ?? DEFAULT_SETTINGS),
+    onboardingComplete: true,
   };
 }
 
 export default function OnboardingScreen(): React.JSX.Element {
   const { requestPermission, status } = useNotificationPermission();
-  const { loading, saveSettings } = useSettings();
+  const { loading, saveSettings, settings } = useSettings();
 
   async function handleBegin(): Promise<void> {
     if (loading || status === "loading") {
@@ -28,10 +29,10 @@ export default function OnboardingScreen(): React.JSX.Element {
     }
 
     const permissionStatus = await requestPermission();
-    await saveSettings(createOnboardingCompleteSettings(true));
+    await saveSettings(createOnboardingCompleteSettings(settings));
 
     if (permissionStatus === "granted") {
-      router.replace("/now");
+      router.replace(TAB_SHELL_ROUTE);
 
       return;
     }
@@ -51,7 +52,7 @@ export default function OnboardingScreen(): React.JSX.Element {
           <View className="relative items-center">
             <View className="absolute inset-0 rounded-full bg-primary/20 blur-[80px] scale-150" />
             <View className="h-32 w-32 items-center justify-center rounded-full border border-primary/10 bg-surface-container-low/30">
-              <Ionicons name="navigate-circle-outline" size={56} color="#7EA7FE" />
+              <MaterialIcons name="moving" size={56} color="#7EA7FE" />
             </View>
             <View className="absolute -bottom-4 flex-row items-center gap-1">
               <View className="h-1 w-1 rounded-full bg-tertiary/40" />
@@ -109,7 +110,7 @@ export default function OnboardingScreen(): React.JSX.Element {
             <Text className="font-label-semibold text-sm uppercase tracking-[4px] text-on-primary">
               Allow & Begin
             </Text>
-            <Ionicons name="arrow-forward" size={18} color="#003D8A" />
+            <MaterialIcons name="east" size={18} color="#003D8A" />
           </View>
         </Pressable>
         <Text className="mt-8 font-label text-[10px] uppercase tracking-[4px] text-on-surface-variant/40">

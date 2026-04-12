@@ -1,6 +1,7 @@
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { router } from "expo-router";
+import type { Href } from "expo-router";
 import { Linking, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -8,9 +9,11 @@ import type { AppSettings } from "../src/domain/types";
 import { useSettings } from "../src/hooks/useSettings";
 import { DEFAULT_SETTINGS } from "../src/storage/settingsStorage";
 
-function buildCompletedSettings(): AppSettings {
+const TAB_SHELL_ROUTE = "/(tabs)" as Href;
+
+function buildCompletedSettings(settings: AppSettings | null): AppSettings {
   return {
-    ...DEFAULT_SETTINGS,
+    ...(settings ?? DEFAULT_SETTINGS),
     onboardingComplete: true,
   };
 }
@@ -20,10 +23,10 @@ export default function NotificationsDisabledScreen(): React.JSX.Element {
 
   async function handleMaybeLater(): Promise<void> {
     if (!settings?.onboardingComplete) {
-      await saveSettings(buildCompletedSettings());
+      await saveSettings(buildCompletedSettings(settings));
     }
 
-    router.replace("/now");
+    router.replace(TAB_SHELL_ROUTE);
   }
 
   return (

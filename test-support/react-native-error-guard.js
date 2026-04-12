@@ -1,5 +1,5 @@
 let inGuard = 0;
-let globalHandler = (error) => {
+let globalHandler = (error, _isFatal) => {
   throw error;
 };
 

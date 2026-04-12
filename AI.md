@@ -136,6 +136,7 @@ SONAR_TOKEN        # SonarQube auth token -- generate at http://localhost:9000/a
 
 ## Never Do
 
+- Never edit files under `designs/`. They are design-source references, not implementation files.
 
 ---
 
@@ -143,6 +144,10 @@ SONAR_TOKEN        # SonarQube auth token -- generate at http://localhost:9000/a
 
 - **Web unsupported-path imports still execute:** Expo Router evaluates the root layout on web even when the app immediately renders an unsupported-device screen. Keep native-only runtime imports and eager side effects out of `app/_layout.tsx` unless they are safe on web, or the unsupported web path can crash before rendering.
 - **Expo React Compiler flag requires the Babel plugin:** Setting `expo.experiments.reactCompiler` in `app.json` makes Metro expect `babel-plugin-react-compiler` during bundling. Do not enable that flag unless the plugin is intentionally installed and configured, or web bundling will fail with a Babel 500 error.
+- **Do not leave stale native-alarm config in Expo or Knip:** V1 is built on `expo-notifications`, and this repo may not contain any `modules/runway-alarm` implementation. If `app.json` or `knip.json` still reference `modules/runway-alarm`, `expo-doctor` and `knip` will fail before app code is even evaluated.
+- **Knip must reflect the current scaffold, not future tasks:** Early tasks intentionally install dependencies before the `app/` tree exists. Point Knip at the real current entrypoint (`App.tsx`) and ignore task-approved packages that are preinstalled for later screens, or `make check` will fail on expected-but-not-yet-used dependencies.
+- **Sonar sources must not assume `src/` exists:** This scaffold starts with `App.tsx` at the repo root and may add `app/` and `src/` later. If `sonar-project.properties` hardcodes `sonar.sources=src`, Sonar will fail before analysis begins. Prefer `sonar.sources=.` with explicit exclusions for non-source directories.
+- **Exclude scaffold files from Sonar coverage gates:** Before the app screens and tests exist, Sonar can fail the quality gate on uncovered bootstrap/config files even when there are no actionable issues. Keep `sonar.coverage.exclusions` aligned with scaffold-only files until real app code and tests replace them.
 
 ---
 

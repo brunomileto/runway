@@ -155,16 +155,26 @@ The test-writer must be run in a **fresh session**. Do not continue into test-wr
 
 ---
 
-## Step 7: Update AI.md if you hit something unexpected
+## Step 7: Update AI.md only for recurring, non-fixable hurdles
 
-If during implementation you encountered something not documented in `AI.md` — a library behavior, a tooling quirk, a constraint that isn't obvious from the code — add it to the **Known Hurdles** section.
+If during implementation you hit something that **will happen again in future sessions** — a library or tooling behavior that is surprising and can't be fixed once in the code, an external system quirk, or a pattern that LLMs consistently get wrong — add it to the **Known Hurdles** section of `AI.md`.
+
+**Do NOT add:**
+- One-time config issues you already fixed (e.g. "remove stale references to X" — once fixed, it won't recur)
+- Task-specific constraints or decisions
+- Anything that is self-evident from the code after your change
+
+**DO add:**
+- External system quirks that will surprise every future session (e.g. "library X silently ignores flag Y on iOS")
+- Patterns the LLM repeatedly gets wrong that can't be enforced by the type system or linter
+- Non-obvious toolchain behaviors that are guaranteed to bite future work
+
+If in doubt, ask: *"Will the next engineer (or LLM) hit this same wall even after my fix is merged?"* If yes, document it. If no, skip it.
 
 Format:
 ```markdown
-- **[Short title]:** [What happened and why it matters. What the solution or workaround is.]
+- **[Short title]:** [What happens and why it matters. What the correct approach is.]
 ```
-
-This is the self-improvement loop: every unexpected obstacle gets documented so the next session doesn't hit it blind.
 
 ---
 

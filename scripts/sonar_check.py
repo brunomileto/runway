@@ -202,6 +202,21 @@ def quality_gate_status(host: str, token: str, project_key: str) -> str:
         return "ERROR"
 
 
+def quality_gate_details(host: str, token: str, project_key: str) -> dict:
+    result = subprocess.run(
+        [
+            "curl", "-sf", "-u", f"{token}:",
+            f"{host}/api/qualitygates/project_status?projectKey={project_key}",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    try:
+        return json.loads(result.stdout).get("projectStatus", {})
+    except json.JSONDecodeError:
+        return {}
+
+
 def get_default_gate_id(host: str, token: str) -> str:
     result = subprocess.run(
         [
@@ -314,6 +329,20 @@ def main() -> None:
         print(f"Quality gate: PASSED ({status})")
     else:
         print("\nQuality gate: FAILED")
+        details = quality_gate_details(host, token, project_key)
+        failed_conditions = [
+            condition
+            for condition in details.get("conditions", [])
+            if condition.get("status") == "ERROR"
+        ]
+        if failed_conditions:
+            print("\n  Failed conditions:")
+            for condition in failed_conditions:
+                metric = condition.get("metricKey", "?")
+                actual = condition.get("actualValue", "?")
+                comparator = condition.get("comparator", "?")
+                threshold = condition.get("errorThreshold", "?")
+                print(f"  {metric}: {actual} {comparator} {threshold}")
         issues = get_issues(host, token, project_key)
         if issues:
             print(f"\n  {len(issues)} issue(s):")

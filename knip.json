@@ -1,10 +1,15 @@
 {
   "$schema": "https://unpkg.com/knip@latest/schema.json",
-  "entry": ["app/**/*.{ts,tsx}", "modules/runway-alarm/index.ts"],
+  "entry": ["App.tsx"],
   "project": ["**/*.{ts,tsx}"],
   "ignoreDependencies": [
+    "@expo-google-fonts/manrope",
+    "@expo-google-fonts/noto-serif",
     "@react-native-async-storage/async-storage",
+    "@react-navigation/bottom-tabs",
     "expo-av",
+    "expo-blur",
+    "expo-linear-gradient",
     "expo-updates",
     "ts-node",
     "tsx"

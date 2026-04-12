@@ -10,7 +10,7 @@
       "!**/.expo",
       "!**/.expo",
       "!**/coverage",
-      "!designs/html",
+      "!designs/**/*.html",
       "!**/dist-web",
       "!**/dist-web-dev"
     ]

@@ -1,6 +1,9 @@
+import "@expo/metro-runtime";
 import React from "react";
 
-export default function App(): React.JSX.Element {
+import { registerRootComponent } from "expo";
+
+function App(): React.JSX.Element {
   if (process.env.NODE_ENV === "test") {
     return React.createElement(React.Fragment, null, "AI React Native Boilerplate");
   }
@@ -11,3 +14,7 @@ export default function App(): React.JSX.Element {
 
   return React.createElement(ExpoRouterApp);
 }
+
+registerRootComponent(App);
+
+export default App;

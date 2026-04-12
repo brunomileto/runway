@@ -15,6 +15,10 @@ from pathlib import Path
 
 
 PARENT_COMMIT = "HEAD~1"
+DEFAULT_CLI_PROVIDER = "claude"
+DEFAULT_TIMEOUT_SECONDS = 120
+CLI_PROVIDER_ENV_VAR = "REFACTOR_CHECK_CLI"
+TIMEOUT_ENV_VAR = "REFACTOR_CHECK_TIMEOUT_SECONDS"
 
 
 def read_threshold(repo_root: Path) -> int:
@@ -118,14 +122,51 @@ def get_diff(repo_root: Path) -> str:
     return result.stdout
 
 
-def run_claude(prompt: str) -> str | None:
+def read_cli_provider() -> str:
+    provider = os.environ.get(CLI_PROVIDER_ENV_VAR, DEFAULT_CLI_PROVIDER).strip().lower()
+    return provider or DEFAULT_CLI_PROVIDER
+
+
+def read_timeout_seconds() -> int:
+    raw_timeout = os.environ.get(TIMEOUT_ENV_VAR)
+    if raw_timeout is None:
+        return DEFAULT_TIMEOUT_SECONDS
+
+    try:
+        timeout = int(raw_timeout)
+    except ValueError:
+        return DEFAULT_TIMEOUT_SECONDS
+
+    return timeout if timeout > 0 else DEFAULT_TIMEOUT_SECONDS
+
+
+def build_detector_command(provider: str) -> list[str] | None:
+    if provider == "claude":
+        return ["claude", "--agent", "refactor-detector", "-p", "-"]
+    if provider == "codex":
+        return ["codex", "exec", "--sandbox", "read-only", "-"]
+    return None
+
+
+def build_detector_prompt(provider: str, prompt: str) -> str:
+    if provider == "codex":
+        return f"/refactor-detector\n\n{prompt}"
+    return prompt
+
+
+def run_detector(prompt: str, repo_root: Path, provider: str) -> str | None:
+    command = build_detector_command(provider)
+    if command is None:
+        return None
+
     try:
         result = subprocess.run(
-            ["openclaude", "--agent", "refactor-detector", "-p", "-"],
-            input=prompt,
+            command,
+            cwd=repo_root,
+            input=build_detector_prompt(provider, prompt),
             capture_output=True,
             text=True,
-            timeout=120,
+            timeout=read_timeout_seconds(),
         )
         output = result.stdout.strip()
         if not output:
@@ -137,7 +178,7 @@ def run_claude(prompt: str) -> str | None:
         )
         return last_line
     except (FileNotFoundError, subprocess.TimeoutExpired):
-        return None  # None signals claude was unavailable
+        return None  # None signals the selected CLI was unavailable
 
 
 def build_prompt(diff: str, pending_message: str | None) -> str:
@@ -192,13 +233,17 @@ def main() -> None:
     pending_message = pending_msg_file.read_text().strip() if (state["pending_refactor"] and pending_msg_file.exists()) else None
     diff = get_diff(repo_root)
     prompt = build_prompt(diff, pending_message)
-    response = run_claude(prompt)
+    provider = read_cli_provider()
+    response = run_detector(prompt, repo_root, provider)
 
     if response is None:
         state["accumulated_lines"] = new_accumulated
         state["last_checked_commit"] = commit
         write_state(state_file, state)
-        print(f"⚠  refactor-check: claude not found, skipping (counter: {new_accumulated}/{threshold})")
+        print(
+            f"⚠  refactor-check: {provider} unavailable, skipping "
+            f"(counter: {new_accumulated}/{threshold})"
+        )
         return
 
     if response.startswith("REFACTOR_NEEDED"):

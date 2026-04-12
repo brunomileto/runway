@@ -75,7 +75,7 @@ User creates weekly blocks -> chooses runway behavior and sounds per block -> ap
 
 | Layer | Technology |
 |-------|-----------|
-| Mobile framework | React Native via Expo SDK 53 |
+| Mobile framework | React Native via Expo SDK 54.0.2 |
 | Language | TypeScript 5.8 (strict mode) |
 | Runtime | React 19, React Native 0.79 |
 | Linter / Formatter | Biome |

@@ -27,9 +27,13 @@ function createCancelAllFailedError(): CancelAllFailedError {
 }
 
 export async function checkPermission(): Promise<PermissionStatus> {
-  const response = await Notifications.getPermissionsAsync();
+  try {
+    const response = await Notifications.getPermissionsAsync();
 
-  return normalizePermissionStatus(response.status);
+    return normalizePermissionStatus(response.status);
+  } catch {
+    return "denied";
+  }
 }
 
 export async function requestPermission(): Promise<"granted" | "denied"> {

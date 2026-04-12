@@ -2,6 +2,7 @@ import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { router } from "expo-router";
 import type { Href } from "expo-router";
+import { useState } from "react";
 import { Linking, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -19,14 +20,33 @@ function buildCompletedSettings(settings: AppSettings | null): AppSettings {
 }
 
 export default function NotificationsDisabledScreen(): React.JSX.Element {
-  const { saveSettings, settings } = useSettings();
+  const { loading, saveSettings, settings } = useSettings();
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
 
   async function handleMaybeLater(): Promise<void> {
-    if (!settings?.onboardingComplete) {
-      await saveSettings(buildCompletedSettings(settings));
+    if (loading || isSaving) {
+      return;
     }
 
-    router.replace(TAB_SHELL_ROUTE);
+    setSaveError(null);
+
+    if (settings?.onboardingComplete) {
+      router.replace(TAB_SHELL_ROUTE);
+
+      return;
+    }
+
+    setIsSaving(true);
+
+    try {
+      await saveSettings(buildCompletedSettings(settings));
+      router.replace(TAB_SHELL_ROUTE);
+    } catch {
+      setSaveError("We couldn't save your setup. Please try again.");
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   return (
@@ -74,6 +94,7 @@ export default function NotificationsDisabledScreen(): React.JSX.Element {
             <Pressable
               accessibilityRole="button"
               className="w-full rounded-full border border-outline-variant/15 px-8 py-4"
+              disabled={loading || isSaving}
               onPress={() => {
                 void Linking.openURL("app-settings:");
               }}
@@ -84,6 +105,7 @@ export default function NotificationsDisabledScreen(): React.JSX.Element {
             </Pressable>
             <Pressable
               accessibilityRole="button"
+              disabled={loading || isSaving}
               onPress={() => {
                 void handleMaybeLater();
               }}
@@ -92,6 +114,11 @@ export default function NotificationsDisabledScreen(): React.JSX.Element {
                 Maybe Later
               </Text>
             </Pressable>
+            {saveError ? (
+              <Text className="text-center font-body text-sm leading-relaxed text-[#D7A9A1]">
+                {saveError}
+              </Text>
+            ) : null}
           </View>
         </View>
       </View>

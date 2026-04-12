@@ -17,7 +17,13 @@ export function useNotificationPermission(): {
     let isMounted = true;
 
     async function syncPermissionStatus(): Promise<void> {
-      const nextStatus = await checkPermission();
+      let nextStatus: NotificationPermissionStatus;
+
+      try {
+        nextStatus = await checkPermission();
+      } catch {
+        nextStatus = "denied";
+      }
 
       if (isMounted) {
         setStatus(nextStatus);
@@ -33,7 +39,14 @@ export function useNotificationPermission(): {
 
   async function requestPermission(): Promise<"granted" | "denied"> {
     const result = await requestNotificationPermission();
-    const nextStatus = await checkPermission();
+    let nextStatus: NotificationPermissionStatus;
+
+    try {
+      nextStatus = await checkPermission();
+    } catch {
+      nextStatus = "denied";
+    }
+
     setStatus(nextStatus);
 
     return result;

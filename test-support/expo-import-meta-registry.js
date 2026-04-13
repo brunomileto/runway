@@ -1,15 +1,15 @@
 Object.defineProperty(globalThis, "structuredClone", {
   value: (value) => JSON.parse(JSON.stringify(value)),
-  configurable: false,
+  configurable: true,
   enumerable: false,
-  writable: false,
+  writable: true,
 });
 
 Object.defineProperty(globalThis, "__ExpoImportMetaRegistry", {
   value: {
     url: "http://localhost/",
   },
-  configurable: false,
+  configurable: true,
   enumerable: false,
-  writable: false,
+  writable: true,
 });

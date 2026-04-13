@@ -12,10 +12,13 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import tomllib
+from hashlib import sha1
 from pathlib import Path
 
 
@@ -124,8 +127,14 @@ def is_git_worktree(repo_root: Path) -> bool:
     return git_file.is_file()
 
 
+def get_scanner_work_dir(repo_root: Path) -> Path:
+    repo_hash = sha1(str(repo_root.resolve()).encode("utf-8")).hexdigest()[:12]
+    return Path(tempfile.gettempdir()) / f"sonar-scanner-{repo_root.name}-{repo_hash}"
+
+
 def run_scanner(
     repo_root: Path,
+    scanner_work_dir: Path,
     token: str,
     host: str,
     project_key: str,
@@ -133,18 +142,24 @@ def run_scanner(
     sources: list[str],
 ) -> None:
     worktree = is_git_worktree(repo_root)
+    shutil.rmtree(scanner_work_dir, ignore_errors=True)
+    scanner_work_dir.mkdir(parents=True, exist_ok=True)
     cmd = [
         "docker", "run", "--rm",
         "--network", "host",
         "-e", f"SONAR_TOKEN={token}",
         "-e", f"SONAR_HOST_URL={host}",
         "-v", f"{repo_root}:/usr/src",
+        "-v", f"{scanner_work_dir}:/tmp/sonar-scanner-work",
         "sonarsource/sonar-scanner-cli:5",
         "-Dsonar.projectBaseDir=/usr/src",
+        "-Dsonar.working.directory=/tmp/sonar-scanner-work",
         f"-Dsonar.projectKey={project_key}",
         f"-Dsonar.projectName={project_key}",
         f"-Dsonar.projectVersion={project_version}",
     ]
+    if hasattr(os, "getuid") and hasattr(os, "getgid"):
+        cmd[2:2] = ["--user", f"{os.getuid()}:{os.getgid()}"]
     if not has_sonar_properties(repo_root):
         cmd.append(f"-Dsonar.sources={','.join(sources)}")
     if worktree:
@@ -155,8 +170,8 @@ def run_scanner(
     subprocess.run(cmd, check=True)
 
 
-def read_ce_task_id(repo_root: Path) -> str:
-    task_file = repo_root / ".scannerwork" / "report-task.txt"
+def read_ce_task_id(scanner_work_dir: Path) -> str:
+    task_file = scanner_work_dir / "report-task.txt"
     if not task_file.exists():
         return ""
     for line in task_file.read_text().splitlines():
@@ -305,18 +320,27 @@ def main() -> None:
 
     project_key, project_version = read_project_meta(repo_root)
     sources = read_sonar_sources(repo_root)
+    scanner_work_dir = get_scanner_work_dir(repo_root)
 
     if coverage_stale(repo_root, sources):
         print("Generating coverage report...")
         generate_coverage(repo_root)
 
     print("Running sonar-scanner...")
-    run_scanner(repo_root, token, host, project_key, project_version, sources)
+    run_scanner(
+        repo_root,
+        scanner_work_dir,
+        token,
+        host,
+        project_key,
+        project_version,
+        sources,
+    )
 
     print("Waiting for analysis to complete...")
-    task_id = read_ce_task_id(repo_root)
+    task_id = read_ce_task_id(scanner_work_dir)
     if not task_id:
-        print("ERROR: could not read CE task ID from .scannerwork/report-task.txt")
+        print(f"ERROR: could not read CE task ID from {scanner_work_dir / 'report-task.txt'}")
         sys.exit(1)
     if not wait_for_analysis(host, token, task_id):
         print("ERROR: SonarQube analysis task failed or was cancelled")

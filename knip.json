@@ -2,10 +2,7 @@
   "$schema": "https://unpkg.com/knip@latest/schema.json",
   "entry": ["App.tsx"],
   "project": ["**/*.{ts,tsx}"],
-  "ignoreIssues": {
-    "src/domain/types.ts": ["exports", "types"],
-    "src/notifications/notificationService.ts": ["exports"]
-  },
+  "ignoreIssues": {},
   "ignoreDependencies": [
     "@react-navigation/bottom-tabs",
     "expo-av",

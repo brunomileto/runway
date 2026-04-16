@@ -12,6 +12,7 @@ import { useTodaySchedule } from "../../src/hooks/useTodaySchedule";
 const STEP_ORDER: Array<"T15" | "T5" | "T0"> = ["T15", "T5", "T0"];
 const RING_SIZE = 256;
 const RING_DASHARRAY = 1000;
+const DISPLAY_TICK_MS = 1000;
 
 function formatRemainingTime(milliseconds: number): string {
   const safeMilliseconds = Math.max(0, milliseconds);
@@ -63,6 +64,12 @@ function getCountdownDashOffset(
   return Math.max(0, Math.min(RING_DASHARRAY, elapsedFraction * RING_DASHARRAY));
 }
 
+function createDisplayTime(baseTime: Date, anchorTimestamp: number): Date {
+  const elapsedMs = Math.max(0, Date.now() - anchorTimestamp);
+
+  return new Date(baseTime.getTime() + elapsedMs);
+}
+
 function renderCountdownRing(offset: number): React.JSX.Element {
   return (
     <Svg
@@ -88,20 +95,34 @@ function renderCountdownRing(offset: number): React.JSX.Element {
 }
 
 export default function NowScreen(): React.JSX.Element {
-  const { activeBlock, nextBlock, loading, error } = useTodaySchedule();
-  const [now, setNow] = useState<Date>(() => new Date());
+  const { activeBlock, nextBlock, currentTime, loading, error } = useTodaySchedule();
   const insets =
     useContext(SafeAreaInsetsContext) ?? ({ top: 0, bottom: 0, left: 0, right: 0 } as const);
+  const [displayAnchorTimestamp, setDisplayAnchorTimestamp] = useState<number>(() => Date.now());
+  const [displayTime, setDisplayTime] = useState<Date>(() =>
+    createDisplayTime(currentTime, Date.now()),
+  );
 
   useEffect(() => {
+    const nextAnchorTimestamp = Date.now();
+
+    setDisplayAnchorTimestamp(nextAnchorTimestamp);
+    setDisplayTime(createDisplayTime(currentTime, nextAnchorTimestamp));
+  }, [currentTime]);
+
+  useEffect(() => {
+    if (loading || error !== null) {
+      return undefined;
+    }
+
     const timer = setInterval(() => {
-      setNow(new Date());
-    }, 1000);
+      setDisplayTime(createDisplayTime(currentTime, displayAnchorTimestamp));
+    }, DISPLAY_TICK_MS);
 
     return () => {
       clearInterval(timer);
     };
-  }, []);
+  }, [currentTime, displayAnchorTimestamp, error, loading]);
 
   const stepTimes =
     activeBlock === null ? null : getRunwayStepTimes(activeBlock.block, activeBlock.occurrenceDate);
@@ -113,11 +134,11 @@ export default function NowScreen(): React.JSX.Element {
     const stepTime = stepTimes[step];
     const activeWindowStart = stepTime.getTime() - 60000;
 
-    if (now.getTime() >= stepTime.getTime()) {
+    if (displayTime.getTime() >= stepTime.getTime()) {
       return { step, status: "done" as const };
     }
 
-    if (now.getTime() >= activeWindowStart) {
+    if (displayTime.getTime() >= activeWindowStart) {
       return { step, status: "active" as const };
     }
 
@@ -126,11 +147,11 @@ export default function NowScreen(): React.JSX.Element {
 
   const activeBlockStart = activeBlock?.occurrenceDate ?? null;
   const activeBlockEnd = stepTimes?.T0 ?? null;
-  const countdownOffset = getCountdownDashOffset(activeBlockStart, activeBlockEnd, now);
+  const countdownOffset = getCountdownDashOffset(activeBlockStart, activeBlockEnd, displayTime);
   const countdownRemainingMs =
     activeBlockStart === null || activeBlockEnd === null
       ? null
-      : Math.max(0, activeBlockEnd.getTime() - now.getTime());
+      : Math.max(0, activeBlockEnd.getTime() - displayTime.getTime());
   const showEmptyActiveState = !loading && error === null && activeBlock === null;
   const showEmptyNextState = !loading && error === null && nextBlock === null;
   const countdownDisplay =

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react-native";
+import { act, render, screen } from "@testing-library/react-native";
 import { SafeAreaInsetsContext } from "react-native-safe-area-context";
 
 import type { Block } from "../../src/domain/types";
@@ -85,6 +85,7 @@ describe("NowScreen", () => {
         occurrenceDate: new Date(2026, 3, 13, 11, 0, 0, 0),
         minutesUntil: 55,
       },
+      currentTime: new Date(2026, 3, 13, 10, 5, 0, 0),
       loading: false,
       error: null,
     });
@@ -109,6 +110,7 @@ describe("NowScreen", () => {
     useTodayScheduleMock.mockReturnValue({
       activeBlock: null,
       nextBlock: null,
+      currentTime: new Date(2026, 3, 13, 10, 5, 0, 0),
       loading: true,
       error: null,
     });
@@ -123,6 +125,7 @@ describe("NowScreen", () => {
     useTodayScheduleMock.mockReturnValue({
       activeBlock: null,
       nextBlock: null,
+      currentTime: new Date(2026, 3, 13, 10, 5, 0, 0),
       loading: false,
       error: null,
     });
@@ -132,5 +135,52 @@ describe("NowScreen", () => {
     expect(screen.getByText("No active block")).toBeTruthy();
     expect(screen.getByText("Your next block starts soon.")).toBeTruthy();
     expect(screen.getByText("Nothing scheduled today.")).toBeTruthy();
+  });
+
+  it("uses the schedule clock for countdown rendering at a block-start boundary", () => {
+    jest.setSystemTime(new Date(2026, 3, 13, 8, 59, 30, 0));
+    useTodayScheduleMock.mockReturnValue({
+      activeBlock: {
+        block: createBlock({
+          endTime: "10:00",
+        }),
+        occurrenceDate: new Date(2026, 3, 13, 9, 0, 0, 0),
+      },
+      nextBlock: null,
+      currentTime: new Date(2026, 3, 13, 9, 0, 0, 0),
+      loading: false,
+      error: null,
+    });
+
+    renderNowScreen();
+
+    expect(screen.getByText("60:00")).toBeTruthy();
+    expect(screen.getByText("T-15 Transition Cue")).toBeTruthy();
+    expect(screen.getByText("T-5 Mindful Shift")).toBeTruthy();
+    expect(screen.getByText("T-0 Flow State")).toBeTruthy();
+  });
+
+  it("catches the countdown up to wall-clock time after a delayed timer tick", () => {
+    useTodayScheduleMock.mockReturnValue({
+      activeBlock: {
+        block: createBlock(),
+        occurrenceDate: new Date(2026, 3, 13, 9, 0, 0, 0),
+      },
+      nextBlock: null,
+      currentTime: new Date(2026, 3, 13, 10, 5, 0, 0),
+      loading: false,
+      error: null,
+    });
+
+    renderNowScreen();
+
+    expect(screen.getByText("25:00")).toBeTruthy();
+
+    act(() => {
+      jest.setSystemTime(new Date(2026, 3, 13, 10, 10, 0, 0));
+      jest.advanceTimersByTime(1000);
+    });
+
+    expect(screen.getByText("19:59")).toBeTruthy();
   });
 });

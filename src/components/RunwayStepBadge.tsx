@@ -8,13 +8,17 @@ type RunwayStepBadgeProps = Readonly<{
   status: "done" | "active" | "pending";
 }>;
 
+type RunwayStepPipProps = Readonly<{
+  status: RunwayStepBadgeProps["status"];
+}>;
+
 const STEP_LABELS: Record<RunwayStep, string> = {
   T15: "T-15 Transition Cue",
   T5: "T-5 Mindful Shift",
   T0: "T-0 Flow State",
 };
 
-function renderPip(status: RunwayStepBadgeProps["status"]): React.JSX.Element {
+function RunwayStepPip({ status }: RunwayStepPipProps): React.JSX.Element {
   if (status === "done") {
     return (
       <View className="h-10 w-10 items-center justify-center rounded-full border border-sage-mint/30 bg-charcoal">
@@ -47,7 +51,7 @@ export function RunwayStepBadge({ step, status }: RunwayStepBadgeProps): React.J
 
   return (
     <View className="flex-1 items-center gap-4">
-      {renderPip(status)}
+      <RunwayStepPip status={status} />
       <Text className={labelClassName}>{STEP_LABELS[step]}</Text>
     </View>
   );

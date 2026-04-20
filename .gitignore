@@ -8,10 +8,6 @@ Thumbs.db
 *.swp
 *.swo
 
-# Claude Code — ignore local state, but commit agents (they are part of the boilerplate)
-.claude/*
-!.claude/agents/
-
 # SonarQube
 .sonar/
 .scannerwork/
